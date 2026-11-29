@@ -17,6 +17,7 @@ import { ChevronDown, ChevronRight } from 'lucide-react'
 import { useTemporadaStore } from '@/stores/temporadaStore'
 import { TemporadaSelector } from '@/components/ui/TemporadaSelector'
 import { useJanelaRedzone } from '@/hooks/useJanelaRedzone'
+import { InstagramBanner } from '@/components/ui/InstagramBanner'
 
 interface SidebarProps {
     className?: string
@@ -193,6 +194,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ className = '' }) => {
                     Mercado
                 </Link>
             </nav>
+
+            <div className="mt-auto px-6 pb-6">
+                <InstagramBanner variant="compact" />
+            </div>
         </aside>
     )
 }

@@ -13,6 +13,7 @@ import "slick-carousel/slick/slick-theme.css"
 import { Noticia } from '@/types'
 import { useNoticiaDetalhes } from '@/hooks/queries'
 import { createSlug } from '@/utils/helpers/formatUrl'
+import { InstagramBanner } from '@/components/ui/InstagramBanner'
 
 function shuffleAndFilterNews(allNews: Noticia[], currentNewsId: number, limit: number = 6) {
   return allNews
@@ -189,6 +190,8 @@ export default function NoticiaDetalhes() {
                 })
             }}
           />
+
+          <InstagramBanner variant="wide" className="my-8" />
 
           <div className="border-t">
             <h3 className="text-2xl font-bold my-6 border-b-4 border-b-[#63E300]">Mais notícias</h3>
