@@ -5,6 +5,7 @@ import Link from "next/link"
 import { motion } from "framer-motion"
 import { useEffect, useMemo, useState } from "react"
 import { Loading } from "./ui/Loading"
+import { DestaquesHome } from "./DestaquesHome"
 import { useTimes } from "@/hooks/useTimes"
 import { useTemporada } from "@/hooks/queries"
 
@@ -46,10 +47,13 @@ export const Lista = () => {
     return (
         <div className="flex flex-col w-full">
 
+            <div className="max-w-[800px] container px-3 pt-[230px] md:pt-[180px] lg:ml-32 xl:pt-[130px] xl:ml-64 2xl:ml-96">
+                <DestaquesHome />
+            </div>
 
             <motion.div
-                className="max-w-[800px] grid grid-cols-3 gap-4 px-3 pt-[230px] pb-20 container bg-[#ECECEC] relative 
-                min-[400px]:grid-cols-4 md:grid-cols-5 md:pt-[180px] md:gap-5 lg:ml-32 xl:pt-[130px] xl:ml-64 2xl:ml-96"
+                className="max-w-[800px] grid grid-cols-3 gap-4 px-3 pt-6 pb-20 container bg-[#ECECEC] relative
+                min-[400px]:grid-cols-4 md:grid-cols-5 md:gap-5 lg:ml-32 xl:ml-64 2xl:ml-96"
                 initial="hidden"
                 animate="visible"
                 variants={{ visible: { transition: { staggerChildren: 0.1 } } }}
