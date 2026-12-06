@@ -56,8 +56,8 @@ export const TeamRankingGroup: React.FC<TeamRankingGroupProps> = ({ title, stats
     }
 
     return (
-        <div className="mb-6 pl-4 py-8 overflow-x-hidden overflow-y-hidden mx-auto xl:px-12 xl:overflow-x xl:overflow-y">
-            <h2 className="text-4xl pl-2 font-extrabold italic mb-4 leading-[30px] tracking-[-2px] lg:pl-16 xl:pl-20">{title}</h2>
+        <div className="mb-6 pl-4 py-8 overflow-x-hidden overflow-y-hidden mx-auto xl:pl-0 xl:pr-0 xl:overflow-x xl:overflow-y">
+            <h2 className="text-4xl pl-2 font-extrabold italic mb-4 leading-[30px] tracking-[-2px] lg:pl-16 xl:pl-0">{title}</h2>
             <Slider {...SLIDER_SETTINGS}>
                 {stats.map((stat, index) => {
                     const rankedTeams = teamStats

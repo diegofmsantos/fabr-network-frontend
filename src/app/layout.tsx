@@ -9,6 +9,7 @@ import { Suspense } from "react"
 import { QueryProvider } from "@/providers/query-provider"
 import Sidebar from "@/components/Sidebar"
 import { TemporadaSelector } from "@/components/ui/TemporadaSelector"
+import { TopBar } from "@/components/layout/TopBar"
 
 const poppins = Poppins({
   subsets: ['latin'],
@@ -83,9 +84,13 @@ export default function RootLayout({
         </header>
         <QueryProvider>
           <Sidebar />
-          <Suspense fallback={<div></div>}>
-            {children}
-          </Suspense>
+          {/* coluna de conteúdo: no desktop fica à direita do sidebar, com a barra do topo (banner + abas) */}
+          <div className="xl:ml-[384px] xl:w-[calc(100%-400px)] xl:max-w-[900px] 2xl:ml-[calc(50%-312px)] 2xl:w-[1040px] 2xl:max-w-none">
+            <TopBar />
+            <Suspense fallback={<div></div>}>
+              {children}
+            </Suspense>
+          </div>
           <Tab />
         </QueryProvider>
         <Analytics />

@@ -116,17 +116,18 @@ export default function Page() {
 
   const capacetePath = `/assets/times/capacetes/${currentTeam.capacete || "default-capacete.png"}`
   return (
-    <div className="pt-[79px] xl:pt-0 pb-14 bg-[#ECECEC] xl:ml-24 2xl:ml-40">
+    <div className="pt-[79px] xl:pt-0 pb-14 bg-[#ECECEC]">
       <TeamNameHeader teamName={currentTeam?.nome} />
-      <motion.div className="fixed z-50 w-full" style={{ height }}>
+      <div className="xl:sticky xl:top-[var(--topbar-h,180px)] xl:z-40 xl:h-0">
+      <motion.div className="fixed z-50 w-full xl:absolute xl:left-3 xl:right-3 xl:top-0 xl:w-auto" style={{ height }}>
         <ShareButton
           title={currentTeam.nome}
           variant="team"
           buttonStyle="absolute"
-          className="lg:right-32 xl:right-[420px] 2xl:right-[570px]"
+          className="lg:right-32 xl:right-4"
         />
         <motion.div
-          className="max-w-[800px] p-4 mx-auto w-full h-full flex flex-col justify-center items-center rounded-b-xl xl:w-[650px] 2xl:w-[800px] "
+          className="max-w-[800px] p-4 mx-auto w-full h-full flex flex-col justify-center items-center rounded-b-xl xl:max-w-none"
           style={{ backgroundColor: currentTeam.cor || "#000" }}
         >
           <Link
@@ -134,7 +135,7 @@ export default function Page() {
               pathname: "/",
               query: { temporada: temporada }
             }}
-            className="absolute top-2 left-3 rounded-xl text-xs text-white py-1 px-2 lg:left-32 xl:left-[420px] 2xl:left-[570px]"
+            className="absolute top-2 left-3 rounded-xl text-xs text-white py-1 px-2 lg:left-32 xl:left-3"
           >
             {currentTeam.sigla || "N/A"}
             <FontAwesomeIcon icon={faAngleDown} className="ml-1" />
@@ -167,23 +168,24 @@ export default function Page() {
         </motion.div>
 
       </motion.div>
+      </div>
 
       {selectedButton === "jogadores" && (
         <motion.div
-          className="flex flex-col mx-auto pt-[340px] xl:mb-8 2xl:pt-[350px] 2xl:pl-[125px]"
+          className="flex flex-col mx-auto pt-[340px] xl:mb-8"
           initial={{ opacity: 0, x: 50 }}
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: -50 }}
           transition={{ duration: 0.5 }}
         >
-          <div className="sticky w-full top-[55px] lg:top-10 z-40 bg-[#ECECEC] xl:w-[650px] xl:m-auto 2xl:w-[840px] 2xl:pl-10">
-            <section className="w-full max-w-[800px] flex items-center justify-between gap-5 py-5 px-4 md:px-6 lg:m-auto xl:ml-14 2xl:ml-0">
+          <div className="sticky w-full top-[55px] lg:top-10 z-30 bg-[#ECECEC] xl:top-[calc(var(--topbar-h,180px)+50px)]">
+            <section className="w-full max-w-[800px] flex items-center justify-between gap-5 py-5 px-4 md:px-6 lg:m-auto xl:max-w-none">
               <ButtonSetor label="ATAQUE" borderColor={currentTeam.cor || "#000"} isSelected={selectedSetor === "ATAQUE"} onClick={() => handleSetorChange("ATAQUE")} />
               <ButtonSetor label="DEFESA" borderColor={currentTeam.cor || "#000"} isSelected={selectedSetor === "DEFESA"} onClick={() => handleSetorChange("DEFESA")} />
               <ButtonSetor label="SPECIAL" borderColor={currentTeam.cor || "#000"} isSelected={selectedSetor === "SPECIAL"} onClick={() => handleSetorChange("SPECIAL")} />
             </section>
           </div>
-          <div className="xl:border min-h-screen lg:ml-24 xl:w-[650px] xl:m-auto 2xl:w-[800px] 2xl:pl-5">
+          <div className="xl:border min-h-screen lg:ml-24 xl:ml-0">
             <Jogador currentTeam={currentTeam} selectedSetor={selectedSetor} />
           </div>
         </motion.div>
@@ -191,7 +193,7 @@ export default function Page() {
 
       {selectedButton === "bio" && (
         <motion.div
-          className="flex flex-col max-w-[800px] mx-auto w-full pt-[350px] lg:pt-[280px] xl:w-[650px] xl:pl-12 xl:pt-[360px]  2xl:w-[800px] 2xl:pl-0"
+          className="flex flex-col max-w-[800px] mx-auto w-full pt-[350px] lg:pt-[280px] xl:max-w-none xl:px-3 xl:pt-[350px]"
           initial={{ opacity: 0, x: 50 }}
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: -50 }}

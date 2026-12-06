@@ -216,8 +216,8 @@ export default function CompararTimesPage() {
                 onFilterChange={handleFilterChange}
             />
 
-            <div className="px-4 py-8 md:py-5 xl:mt-4 xl:w-[1100px] xl:ml-80 2xl:ml-[600px]">
-                <div className="mb-8 xl:ml-10">
+            <div className="px-4 py-8 md:py-5 xl:mt-0">
+                <div className="mb-8">
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                         <div className="relative">
                             <label className="block text-sm font-medium text-black mb-2">
@@ -308,7 +308,7 @@ export default function CompararTimesPage() {
                 </div>
 
                 {time1 && time2 && (
-                    <div className="mb-8 xl:ml-10">
+                    <div className="mb-8">
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                             <Link href={getTeamUrl(time1.time)}>
                                 <div
@@ -388,7 +388,7 @@ export default function CompararTimesPage() {
                 )}
 
                 {time1 && time2 && (
-                    <div className="bg-white rounded-lg overflow-hidden shadow-lg mb-20 xl:ml-10">
+                    <div className="bg-white rounded-lg overflow-hidden shadow-lg mb-20">
                         <div className="overflow-x-auto">
                             <div className="w-full">
                                 <div className="bg-gray-50 p-2 border-b">

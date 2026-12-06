@@ -23,8 +23,8 @@ export default function NoticiasPage() {
     }
 
     return (
-        <div className="bg-[#ECECEC] min-h-screen pb-20 pt-4 lg:pt-6 max-w-[900px] mx-auto xl:ml-96 xl:mr-4 2xl:ml-[700px] 2xl:mr-20 xl:pt-0">
-            <div className="mx-auto max-w-7xl px-4 mt-20 mb-10">
+        <div className="bg-[#ECECEC] min-h-screen pb-20 pt-4 lg:pt-6 max-w-[900px] mx-auto xl:max-w-none xl:mx-0 xl:px-3 xl:pt-6">
+            <div className="mx-auto max-w-7xl px-4 mt-20 mb-10 xl:mt-0 xl:px-0">
                 <div className="grid grid-cols-1 gap-6">
                     {noticias.map((noticia) => (
                         <Link href={`/noticias/${noticia.id}/${createSlug(noticia.titulo)}`} key={noticia.id}>

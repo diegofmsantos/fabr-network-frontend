@@ -116,7 +116,7 @@ export const prepareTeamStatsForCards = (
 
 export const TeamStatCardsGrid: React.FC<TeamStatCardsGridProps> = ({ stats, category }) => {
   return (
-    <div className="hidden lg:grid grid-cols-2 gap-6 xl:ml-20">
+    <div className="hidden lg:grid grid-cols-2 gap-6 xl:ml-0">
       {stats.map((stat, index) => (
         <div key={index}>
           <TeamRankingCard

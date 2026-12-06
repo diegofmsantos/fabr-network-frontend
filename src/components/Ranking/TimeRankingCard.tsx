@@ -70,7 +70,7 @@ export const TeamRankingCard: React.FC<TeamRankingCardProps> = ({ title, categor
                 {sortedTeams.map((team, index) => (
                     <li
                         key={`${team.id}-${index}`}
-                        className={`flex items-center justify-center p-2 px-4 border-b border-b-[#D9D9D9] rounded-md xl:w-[450px]
+                        className={`flex items-center justify-center p-2 px-4 border-b border-b-[#D9D9D9] rounded-md xl:w-full
                             ${team.isFirst ? "bg-gray-100 text-black shadow-lg" : "bg-white text-black"}`}
                         style={{
                             backgroundColor: team.isFirst ? team.teamColor : undefined,

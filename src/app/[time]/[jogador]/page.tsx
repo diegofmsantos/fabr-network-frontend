@@ -212,35 +212,38 @@ export default function Page() {
     return (
         <AnimatePresence>
             <motion.div
-                className="relative min-h-screen pb-16 bg-[#ECECEC] 2xl:ml-32"
+                className="relative min-h-screen pb-16 bg-[#ECECEC]"
                 key={currentJogador.id}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.5 }}
             >
+                {/* no desktop o cabeçalho fica preso logo abaixo da barra do topo (wrapper sticky de altura zero) */}
+                <div className="xl:sticky xl:top-[var(--topbar-h,180px)] xl:z-40 xl:h-0">
                 <button
                     onClick={() => router.back()}
                     className="fixed top-[85px] left-3 rounded-full text-xs text-white p-2 w-8 h-8 flex justify-center items-center
-                     bg-black/20 z-[100] lg:left-32 xl:left-[510px] xl:top-3 2xl:left-[720px]"
+                     bg-black/20 z-[100] lg:left-32 xl:absolute xl:left-3 xl:top-3"
                 >
                     <FontAwesomeIcon icon={faAngleLeft} />
                 </button>
                 <PlayerNameHeader playerName={currentJogador.nome || ''} />
-                <motion.div className='fixed w-full z-20 xl:ml-24 2xl:ml-5' style={{ height }} >
+                <motion.div className='fixed w-full z-20 xl:absolute xl:left-3 xl:right-3 xl:top-0 xl:w-auto' style={{ height }} >
                     <motion.div className='mt-20 px-1 w-full h-full flex flex-col justify-center items-center rounded-b-xl min-[375px]:px-3 md:h-full max-w-[800px] 
-                    mx-auto xl:mt-0 xl:w-[650px] 2xl:w-[800px]'
+                    mx-auto xl:mt-0 xl:max-w-none'
                         style={{ backgroundColor: currentTime?.cor }} >
                         <ShareButton
                             title={currentJogador.nome || ''}
                             variant="player"
                             buttonStyle="fixed"
-                            className="lg:right-32 xl:right-[310px] 2xl:right-[430px] xl:top-3"
+                            className="lg:right-32 xl:right-4"
+                            wrapperClassName="xl:static"
                         />
                         <motion.div style={{ opacity }} className="w-full max-w-[1200px]">
                             <div className='text-white text-center font-bold text-xs uppercase mb-4'>{currentTime?.nome || ''}</div>
                             <div className='max-w-[800px] flex justify-center items-end gap-1 min-[375px]:gap-3 md:w-screen md:justify-around 
-                            md:items-center md:px-20 xl:max-w-[650px] xl:pl-8 xl:pr-20'>
+                            md:items-center md:px-20 xl:w-full xl:max-w-none xl:px-10'>
                                 <div className='flex-1 flex-col items-start xl:flex-2'>
                                     <div className='text-[28px] text-white font-extrabold italic leading-[35px] tracking-[-2px] min-[375px]:text-[27px] 
                                     min-[425px]:text-[30px] md:text-[40px] lg:text-5xl xl:text-4xl'>
@@ -297,9 +300,10 @@ export default function Page() {
                         </motion.div>
                     </motion.div>
                 </motion.div>
+                </div>
 
                 <motion.div
-                    className='p-4 flex flex-col gap-8 pt-[440px] md:pt-[450px] z-10 relative xl:pt-[370px] xl:ml-48'
+                    className='p-4 flex flex-col gap-8 pt-[440px] md:pt-[450px] z-10 relative xl:pt-[370px]'
                     initial={{ opacity: 0, x: 50 }}
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: -50 }}
@@ -656,7 +660,7 @@ export default function Page() {
                         )}
                 </motion.div>
                 <div className="border-b border-bg-[#D9D9D9] px-4 mb-6 lg:max-w-[800px] lg:min-w-[800px] lg:m-auto xl:px-0 xl:min-w-[700px] 2xl:min-w-[980px] ">
-                    <div className='flex-1 justify-center xl:ml-44'>
+                    <div className='flex-1 justify-center'>
                         <div className="text-2xl md:text-xl mt-2 font-extrabold italic leading-[55px] tracking-[-2px] xl:mb-4 xl:text-3xl">ÚLTIMOS JOGOS</div>
                         <PlayerGameStatsTable
                             jogadorId={currentJogador?.id || 0}

@@ -63,8 +63,8 @@ export default function MercadoPage() {
   }
 
   return (
-    <div className="bg-[#ECECEC] min-h-screen pb-20 pt-4 lg:pt-6 max-w-[900px] mx-auto xl:ml-96 xl:mr-4 xl:pt-0 2xl:ml-[700px] 2xl:mr-20">
-      <div className="mt-24 flex flex-col gap-4 max-w-7xl mx-auto px-4 lg:mt-24">
+    <div className="bg-[#ECECEC] min-h-screen pb-20 pt-4 lg:pt-6 max-w-[900px] mx-auto xl:max-w-none xl:mx-0 xl:px-3 xl:pt-6">
+      <div className="mt-24 flex flex-col gap-4 max-w-7xl mx-auto px-4 lg:mt-24 xl:mt-0 xl:px-0">
 
         {/* Cabeçalho com info da temporada e busca */}
         <div className="bg-[#000] rounded-lg p-4 mb-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">

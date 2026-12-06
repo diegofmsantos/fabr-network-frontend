@@ -83,7 +83,7 @@ const formatStatValue = (value: number | null): string => {
     <div className="px-4">
       <Link
         href={`/ranking`}
-        className='fixed top-8 left-5 rounded-full text-xs text-[#63E300] p-2 w-8 h-8 flex justify-center items-center bg-black/40 z-50 xl:left-96 2xl:left-[650px]'
+        className='fixed top-8 left-5 rounded-full text-xs text-[#63E300] p-2 w-8 h-8 flex justify-center items-center bg-black/40 z-50 xl:static xl:mb-3 xl:ml-3'
       >
         <FontAwesomeIcon icon={faAngleLeft} />
       </Link>

@@ -274,8 +274,8 @@ export default function CompararJogadoresPage() {
                 onFilterChange={handleFilterChange}
             />
 
-            <div className="px-4 py-8 md:py-5 xl:mt-4 xl:w-[1100px] xl:ml-60 2xl:ml-[600px] ">
-                <div className="mb-8 xl:ml-32">
+            <div className="px-4 py-8 md:py-5 xl:mt-0">
+                <div className="mb-8 ">
                     <h2 className="text-xl font-bold mb-4">Selecione a Posição</h2>
                     <div className="flex flex-wrap gap-2 md:justify-around">
                         {POSICOES.map((posicao) => (
@@ -302,7 +302,7 @@ export default function CompararJogadoresPage() {
                 </div>
 
                 {posicaoSelecionada && (
-                    <div className="mb-8 xl:ml-32">
+                    <div className="mb-8 ">
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                             <div className="relative">
                                 <label className="block text-sm font-medium text-black mb-2">
@@ -400,7 +400,7 @@ export default function CompararJogadoresPage() {
                 )}
 
                 {jogador1 && jogador2 && (
-                    <div className="mb-8 xl:ml-32">
+                    <div className="mb-8 ">
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                             <Link href={getPlayerUrl(jogador1.jogador, jogador1.time)}>
                                 <div
@@ -492,7 +492,7 @@ export default function CompararJogadoresPage() {
                 )}
 
                 {jogador1 && jogador2 && (
-                    <div className="bg-white rounded-lg overflow-hidden shadow-lg mb-20 xl:ml-32">
+                    <div className="bg-white rounded-lg overflow-hidden shadow-lg mb-20 ">
                         <div className="overflow-x-auto">
                             <div className="w-full">
                                 <div className="bg-gray-50 p-2">

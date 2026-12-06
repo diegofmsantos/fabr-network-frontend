@@ -62,7 +62,9 @@ export function useJanelaRedzone() {
     })
 
     const isLive = useMemo(() => {
-        const jogos = data?.jogos || []
+        // Jogo sem os dois times definidos (ex.: "Vencedor do Jogo 58 x Vencedor do Jogo 59") é
+        // só um marcador provisório da tabela: não conta como jogo acontecendo.
+        const jogos = (data?.jogos || []).filter(j => j.timeCasa && j.timeVisitante)
         if (jogos.length === 0) return false
 
         const datasTodas = jogos.map(j => new Date(j.dataJogo).getTime())

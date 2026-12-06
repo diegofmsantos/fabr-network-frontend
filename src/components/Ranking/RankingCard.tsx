@@ -77,7 +77,7 @@ export const RankingCard: React.FC<RankingCardProps> = ({ title, category, playe
           return (
             <li
               key={index}
-              className={`flex items-center justify-center p-2 px-4 border-b border-b-[#D9D9D9] rounded-md xl:w-[450px] ${player.isFirst ?
+              className={`flex items-center justify-center p-2 px-4 border-b border-b-[#D9D9D9] rounded-md xl:w-full ${player.isFirst ?
                 "bg-gray-100 text-black shadow-lg" : "bg-white text-black"
                 }`}
               style={{ backgroundColor: player.isFirst ? player.teamColor : undefined }}
@@ -140,7 +140,7 @@ export const RankingCard: React.FC<RankingCardProps> = ({ title, category, playe
       {players.length > 0 && (
         <Link
           href={getStatsUrl()}
-          className="block text-center border border-black bg-white text-[17px] text-black font-bold py-1 mt-1 rounded-md hover:bg-[#C1C2C3] xl:w-[450px]"
+          className="block text-center border border-black bg-white text-[17px] text-black font-bold py-1 mt-1 rounded-md hover:bg-[#C1C2C3] xl:w-full"
         >
           Ver Mais
         </Link>

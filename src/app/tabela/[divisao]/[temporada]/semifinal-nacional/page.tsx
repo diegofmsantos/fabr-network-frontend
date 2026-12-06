@@ -31,8 +31,8 @@ export default function SemifinalNacionalPage() {
 
   return (
     <div>
-      <div className="xl:ml-60 2xl:ml-[550px] absolute">
-        <div className="w-full border-black bg-[#ECECEC] border-b mt-20 px-3 xl:w-[900px] md:h-14 md:pt-2 xl:ml-[170px] fixed z-50 xl:h-28 xl:pt-12 xl:mt-0">
+      <div className="absolute xl:static xl:w-full">
+        <div className="w-full border-black bg-[#ECECEC] border-b mt-20 px-3 md:h-14 md:pt-2 fixed z-50 xl:sticky xl:top-[var(--topbar-h,180px)] xl:z-30 xl:h-auto xl:mt-0 xl:pt-1 xl:pb-4 xl:border-gray-300">
           <div className="flex items-center justify-between gap-2">
             <button className={`p-1 hover:bg-gray-100 rounded-md transition-colors ${!navigation.prev ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}
               onClick={() => navigation.prev && router.push(navigation.prev.path)} disabled={!navigation.prev}>
@@ -46,14 +46,14 @@ export default function SemifinalNacionalPage() {
             </button>
           </div>
         </div>
-        <div className="mt-44 h-full mb-24 ml-3 xl:ml-20">
+        <div className="mt-44 h-full mb-24 ml-3 xl:mt-6 xl:mx-3">
           <div className="flex flex-col gap-8 min-[375px]:ml-4 min-[425px]:ml-2">
             {(!semifinais || semifinais.length === 0) ? (
-              <div className="text-center py-1 md:ml-40 xl:ml-96"><div className="text-black text-lg">Nenhum jogo de Semifinal Nacional configurado ainda.</div></div>
+              <div className="text-center py-1 md:ml-40 xl:ml-0"><div className="text-black text-lg">Nenhum jogo de Semifinal Nacional configurado ainda.</div></div>
             ) : (
               semifinais.map((jogo: any, idx: number) => (
                 <div key={jogo.id || idx} className="bg-white rounded-lg shadow-sm border min-[375px]:w-80 min-[425px]:w-96 md:min-w-[720px] lg:min-w-[900px] 
-                lg:ml-10 xl:ml-20 overflow-hidden">
+                lg:ml-10 xl:ml-0 xl:min-w-0 xl:w-full overflow-hidden">
                   <div className="bg-black text-white px-6 py-4">
                     <h2 className="text-lg font-bold">{jogo.nome || `Semifinal Nacional ${idx + 1}`}</h2>
                   </div>

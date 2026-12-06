@@ -8,6 +8,7 @@ interface ShareButtonProps {
     className?: string
     variant?: 'team' | 'player' | 'news'
     buttonStyle?: 'fixed' | 'absolute'
+    wrapperClassName?: string
 }
 
 const ShareButton: React.FC<ShareButtonProps> = ({
@@ -15,7 +16,8 @@ const ShareButton: React.FC<ShareButtonProps> = ({
     description,
     className = '',
     variant = 'team',
-    buttonStyle = 'absolute'
+    buttonStyle = 'absolute',
+    wrapperClassName = ''
 }) => {
     const pathname = usePathname();
     const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://fabrnetwork.com.br';
@@ -84,11 +86,11 @@ const ShareButton: React.FC<ShareButtonProps> = ({
     }
 
     return (
-        <div className="relative z-[9999]" ref={menuRef}>
+        <div className={`relative z-[9999] ${wrapperClassName}`} ref={menuRef}>
             <button
                 onClick={() => setIsOpen(!isOpen)}
                 className={`inline-flex items-center ${buttonStyle === 'fixed'
-                    ? 'fixed top-[90px]'
+                    ? 'fixed top-[90px] xl:absolute xl:top-3 xl:z-50'
                     : 'absolute top-3'
                     } right-3 rounded-lg text-white ${className}`}
             >
@@ -97,7 +99,7 @@ const ShareButton: React.FC<ShareButtonProps> = ({
 
             {isOpen && (
                 <div className={`${buttonStyle === 'fixed'
-                    ? 'fixed right-3 top-[130px]'
+                    ? 'fixed right-3 top-[130px] xl:absolute xl:right-0 xl:top-12 xl:z-50'
                     : 'absolute right-0 mt-2'
                     } w-80 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5`}>
                     <div className="p-4">

@@ -109,7 +109,7 @@ const QuadroRodadas = ({
   const jogosRodada: any[] = blocoRodadas?.[rodadaAtiva] || []
 
   return (
-    <div className="bg-white rounded-lg p-3 mr-2 min-w-[300px] md:min-w-[650px] md:mr-4 xl:min-w-[280px] 2xl:pr-3 xl:mt-24">
+    <div className="bg-white rounded-lg p-3 mr-2 min-w-[300px] md:min-w-[650px] md:mr-4 xl:min-w-[280px] 2xl:pr-3 xl:mt-12">
       <div className={`flex items-center justify-between mb-4 text-white px-4 py-2 rounded-t-lg ${getConferenciaColor(conferenciaKey)}`}>
         <button onClick={irAnterior} className="p-1 hover:bg-black/20 rounded transition-colors">
           <ChevronLeft className="w-5 h-5" />
@@ -232,9 +232,9 @@ export default function TemporadaRegularPage() {
   const conferencias = Object.entries(classificacao)
 
   return (
-    <div className="min-h-screen overflow-x-hidden">
-      <div className="xl:ml-80 w-full max-w-5xl 2xl:ml-[550px] absolute overflow-x-hidden 2xl:overflow-x-visible">
-        <div className="w-full border-black bg-[#ECECEC] border-b mt-20 px-3 fixed z-50 md:h-14 md:pt-2 xl:ml-20 xl:w-[950px] xl:h-28 xl:pt-12 xl:mt-0 2xl:w-[1050px]">
+    <div className="min-h-screen overflow-x-hidden xl:overflow-x-visible">
+      <div className="w-full max-w-5xl absolute overflow-x-hidden xl:static xl:max-w-none xl:overflow-x-visible">
+        <div className="w-full border-black bg-[#ECECEC] border-b mt-20 px-3 fixed z-50 md:h-14 md:pt-2 xl:sticky xl:top-[var(--topbar-h,180px)] xl:z-30 xl:h-auto xl:mt-0 xl:pt-1 xl:pb-4 xl:border-gray-300">
           <div className="flex items-center justify-between gap-4">
             <button
               className={`p-2 hover:bg-gray-100 rounded-md transition-colors ${!navigation.prev ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}
@@ -258,9 +258,9 @@ export default function TemporadaRegularPage() {
           </div>
         </div>
 
-        <div className="space-y-8 mb-24 pt-44 md:ml-8 xl:ml-20 2xl:w-full">
+        <div className="space-y-8 mb-24 pt-44 md:ml-8 xl:ml-0 xl:pt-6">
           {conferencias.map(([conferenciaKey, conferencia]: [string, any]) => (
-            <div key={conferenciaKey} className="ml-3 w-full flex flex-col justify-between items-center gap-8 pr-4 xl:flex-row xl:items-start xl:mb-16 max-w-5xl overflow-x-hidden">
+            <div key={conferenciaKey} className="ml-3 w-full flex flex-col justify-between items-center gap-8 pr-4 xl:flex-row xl:items-start xl:mb-16 xl:gap-4 xl:pr-0 max-w-5xl overflow-x-hidden">
               <div className="max-w-2xl space-y-10 w-full pr-2">
                 {conferencia?.regionais && Array.isArray(conferencia.regionais) ? conferencia.regionais.map((regional: any) => (
                   <div key={regional.regionalId} className="w-full">

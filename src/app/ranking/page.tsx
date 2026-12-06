@@ -158,14 +158,14 @@ export default function Page() {
     return (
         <RankingLayout initialFilter="jogadores">
             <div className="pb-12 bg-[#ECECEC]">
-                <div className="px-4 pt-2 lg:pt-10 lg:px-8 xl:px-12 xl:max-w-5xl max-w-7xl mx-auto xl:ml-20">
+                <div className="px-4 pt-2 lg:pt-10 lg:px-8 xl:px-0 xl:pt-0 max-w-7xl mx-auto xl:max-w-none">
                     <StatCategoryButtons
                         selectedCategory={selectedCategory}
                         onSelectCategory={setSelectedCategory}
                     />
                 </div>
 
-                <div className="px-4 lg:px-8 xl:px-12 max-w-7xl mx-auto xl:ml-20">
+                <div className="px-4 lg:px-8 xl:px-0 max-w-7xl mx-auto xl:max-w-none">
                     <StatCardsGrid
                         stats={statsForCards}
                         category={categoryTitle}

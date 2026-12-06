@@ -1,0 +1,279 @@
+[
+ {
+  "ano": "2024",
+  "competicoes": [
+   {
+    "nome": "Brasileirão",
+    "slug": "brasileirao",
+    "titulo": "BRASILEIRÃO 2024",
+    "campeao": "Guarulhos Rhynos",
+    "vice": "Spartans FA",
+    "campeaoLogo": "/assets/times/logos/guarulhos-rhynos.png",
+    "viceLogo": "/assets/times/logos/spartans-fa.png"
+   },
+   {
+    "nome": "Liga BFA",
+    "slug": "liga-bfa",
+    "titulo": "LIGA BFA 2024",
+    "campeao": "Recife Mariners",
+    "vice": "Galo FA",
+    "campeaoLogo": "/assets/times/logos/recife-mariners.png",
+    "viceLogo": "/assets/times/logos/galo-fa.png"
+   }
+  ]
+ },
+ {
+  "ano": "2023",
+  "competicoes": [
+   {
+    "nome": "Brasileirão",
+    "slug": "brasileirao",
+    "titulo": "BRASILEIRÃO 2023",
+    "campeao": "Rio Preto Weilers",
+    "vice": "Galo FA",
+    "campeaoLogo": "/assets/times/historico/logos/rio-preto-weilers-sp.webp",
+    "viceLogo": "/assets/times/logos/galo-fa.png"
+   },
+   {
+    "nome": "Liga BFA",
+    "slug": "liga-bfa",
+    "titulo": "LIGA BFA 2023",
+    "campeao": "Galo FA",
+    "vice": "Almirantes FA",
+    "campeaoLogo": "/assets/times/logos/galo-fa.png",
+    "viceLogo": "/assets/times/historico/logos/almirantes-fa.webp"
+   }
+  ]
+ },
+ {
+  "ano": "2022",
+  "competicoes": [
+   {
+    "nome": "Brasileirão",
+    "slug": "brasileirao",
+    "titulo": "BRASILEIRÃO 2022",
+    "campeao": "Coritiba Crocodiles",
+    "vice": "Galo FA",
+    "campeaoLogo": "/assets/times/logos/coritiba-crocodiles.png",
+    "viceLogo": "/assets/times/logos/galo-fa.png"
+   },
+   {
+    "nome": "Liga BFA",
+    "slug": "liga-bfa",
+    "titulo": "LIGA BFA 2022",
+    "campeao": "Timbó Rex",
+    "vice": "Galo FA",
+    "campeaoLogo": "/assets/times/logos/timbo-rex.png",
+    "viceLogo": "/assets/times/logos/galo-fa.png"
+   }
+  ]
+ },
+ {
+  "ano": "2019",
+  "competicoes": [
+   {
+    "nome": "Liga BFA",
+    "slug": "liga-bfa",
+    "titulo": "LIGA BFA 2019",
+    "campeao": "João Pessoa Espectros",
+    "vice": "Timbó Rex",
+    "campeaoLogo": "/assets/times/logos/joao-pessoa-espectros.png",
+    "viceLogo": "/assets/times/logos/timbo-rex.png"
+   }
+  ]
+ },
+ {
+  "ano": "2018",
+  "competicoes": [
+   {
+    "nome": "Liga BFA",
+    "slug": "liga-bfa",
+    "titulo": "LIGA BFA 2018",
+    "campeao": "Galo",
+    "vice": "João Pessoa Espectros",
+    "campeaoLogo": "/assets/times/logos/galo-fa.png",
+    "viceLogo": "/assets/times/logos/joao-pessoa-espectros.png"
+   }
+  ]
+ },
+ {
+  "ano": "2017",
+  "competicoes": [
+   {
+    "nome": "Liga BFA",
+    "slug": "liga-bfa",
+    "titulo": "LIGA BFA 2017",
+    "campeao": "Sada Cruzeiro",
+    "vice": "João Pessoa Espectros",
+    "campeaoLogo": "/assets/times/logos/galo-fa.png",
+    "viceLogo": "/assets/times/logos/joao-pessoa-espectros.png"
+   }
+  ]
+ },
+ {
+  "ano": "2016",
+  "competicoes": [
+   {
+    "nome": "Superliga Nacional",
+    "slug": "superliga-nacional",
+    "titulo": "SUPERLIGA NACIONAL 2016",
+    "campeao": "Timbó Rex",
+    "vice": "Flamengo",
+    "campeaoLogo": "/assets/times/logos/timbo-rex.png",
+    "viceLogo": "/assets/times/logos/flamengo-imperadores.png"
+   }
+  ]
+ },
+ {
+  "ano": "2015",
+  "competicoes": [
+   {
+    "nome": "Torneio Touchdown",
+    "slug": "torneio-touchdown",
+    "titulo": "TORNEIO TOUCHDOWN 2015",
+    "campeao": "Timbó Rex",
+    "vice": "Vasco da Gama Patriotas",
+    "campeaoLogo": "/assets/times/logos/timbo-rex.png",
+    "viceLogo": "/assets/times/logos/vasco-almirantes.png"
+   },
+   {
+    "nome": "Superliga Nacional",
+    "slug": "superliga-nacional",
+    "titulo": "SUPERLIGA NACIONAL 2015",
+    "campeao": "João Pessoa Espectros",
+    "vice": "Coritiba Crocodiles",
+    "campeaoLogo": "/assets/times/logos/joao-pessoa-espectros.png",
+    "viceLogo": "/assets/times/logos/coritiba-crocodiles.png"
+   }
+  ]
+ },
+ {
+  "ano": "2014",
+  "competicoes": [
+   {
+    "nome": "Torneio Touchdown",
+    "slug": "torneio-touchdown",
+    "titulo": "TORNEIO TOUCHDOWN 2014",
+    "campeao": "Vasco da Gama Patriotas",
+    "vice": "Timbó Rex",
+    "campeaoLogo": "/assets/times/logos/vasco-almirantes.png",
+    "viceLogo": "/assets/times/logos/timbo-rex.png"
+   },
+   {
+    "nome": "Superliga Nacional",
+    "slug": "superliga-nacional",
+    "titulo": "SUPERLIGA NACIONAL 2014",
+    "campeao": "Coritiba Crocodiles",
+    "vice": "João Pessoa Espectros",
+    "campeaoLogo": "/assets/times/logos/coritiba-crocodiles.png",
+    "viceLogo": "/assets/times/logos/joao-pessoa-espectros.png"
+   }
+  ]
+ },
+ {
+  "ano": "2013",
+  "competicoes": [
+   {
+    "nome": "Torneio Touchdown",
+    "slug": "torneio-touchdown",
+    "titulo": "TORNEIO TOUCHDOWN 2013",
+    "campeao": "Jaraguá Breakers",
+    "vice": "Flamengo",
+    "campeaoLogo": "/assets/times/historico/logos/jaragua-breakers-sc.webp",
+    "viceLogo": "/assets/times/logos/flamengo-imperadores.png"
+   },
+   {
+    "nome": "Campeonato Brasileiro",
+    "slug": "campeonato-brasileiro",
+    "titulo": "CAMPEONATO BRASILEIRO 2013",
+    "campeao": "Coritiba Crocodiles",
+    "vice": "João Pessoa Espectros",
+    "campeaoLogo": "/assets/times/logos/coritiba-crocodiles.png",
+    "viceLogo": "/assets/times/logos/joao-pessoa-espectros.png"
+   }
+  ]
+ },
+ {
+  "ano": "2012",
+  "competicoes": [
+   {
+    "nome": "Torneio Touchdown",
+    "slug": "torneio-touchdown",
+    "titulo": "TORNEIO TOUCHDOWN 2012",
+    "campeao": "Corinthians Steamrollers",
+    "vice": "Vasco da Gama Patriotas",
+    "campeaoLogo": "/assets/times/historico/logos/corinthians-steamrollers-sp.webp",
+    "viceLogo": "/assets/times/logos/vasco-almirantes.png"
+   },
+   {
+    "nome": "Campeonato Brasileiro",
+    "slug": "campeonato-brasileiro",
+    "titulo": "CAMPEONATO BRASILEIRO 2012",
+    "campeao": "Cuiabá Arsenal",
+    "vice": "Coritiba Crocodiles",
+    "campeaoLogo": "/assets/times/logos/cuiaba-arsenal.png",
+    "viceLogo": "/assets/times/logos/coritiba-crocodiles.png"
+   }
+  ]
+ },
+ {
+  "ano": "2011",
+  "competicoes": [
+   {
+    "nome": "Torneio Touchdown",
+    "slug": "torneio-touchdown",
+    "titulo": "TORNEIO TOUCHDOWN 2011",
+    "campeao": "Corinthians Steamrollers",
+    "vice": "Vila Velha Tritões",
+    "campeaoLogo": "/assets/times/historico/logos/corinthians-steamrollers-sp.webp",
+    "viceLogo": "/assets/times/historico/logos/tritoes-fa.webp"
+   },
+   {
+    "nome": "Liga Brasileira",
+    "slug": "liga-brasileira",
+    "titulo": "LIGA BRASILEIRA 2011",
+    "campeao": "Fluminense Imperadores",
+    "vice": "Coritiba Crocodiles",
+    "campeaoLogo": "/assets/times/logos/flamengo-imperadores.png",
+    "viceLogo": "/assets/times/logos/coritiba-crocodiles.png"
+   }
+  ]
+ },
+ {
+  "ano": "2010",
+  "competicoes": [
+   {
+    "nome": "Torneio Touchdown",
+    "slug": "torneio-touchdown",
+    "titulo": "TORNEIO TOUCHDOWN 2010",
+    "campeao": "Vila Velha Tritões",
+    "vice": "Vasco da Gama Patriotas",
+    "campeaoLogo": "/assets/times/historico/logos/tritoes-fa.webp",
+    "viceLogo": "/assets/times/logos/vasco-almirantes.png"
+   },
+   {
+    "nome": "Liga Brasileira",
+    "slug": "liga-brasileira",
+    "titulo": "LIGA BRASILEIRA 2010",
+    "campeao": "Cuiabá Arsenal",
+    "vice": "Coritiba Crocodiles",
+    "campeaoLogo": "/assets/times/logos/cuiaba-arsenal.png",
+    "viceLogo": "/assets/times/logos/coritiba-crocodiles.png"
+   }
+  ]
+ },
+ {
+  "ano": "2009",
+  "competicoes": [
+   {
+    "nome": "Torneio Touchdown",
+    "slug": "torneio-touchdown",
+    "titulo": "TORNEIO TOUCHDOWN 2009",
+    "campeao": "Rio de Janeiro Imperadores",
+    "vice": "São Paulo Storm",
+    "campeaoLogo": "/assets/times/logos/flamengo-imperadores.png",
+    "viceLogo": "/assets/times/historico/logos/sao-paulo-storm-sp.webp"
+   }
+  ]
+ }
+]

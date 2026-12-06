@@ -267,7 +267,7 @@ export const TeamStatsList: React.FC<TeamStatsListProps> = ({ players, times, st
     <div className="bg-[#ECECEC] py-8 max-w-[1200px] mx-auto">
       <Link
         href={`/ranking/times`}
-        className='fixed top-8 left-5 rounded-full text-xs text-[#63E300] p-2 w-8 h-8 flex justify-center items-center bg-black/40 z-50 xl:left-96 2xl:left-[650px]'
+        className='fixed top-8 left-5 rounded-full text-xs text-[#63E300] p-2 w-8 h-8 flex justify-center items-center bg-black/40 z-50 xl:static xl:mb-3 xl:ml-3'
       >
         <FontAwesomeIcon icon={faAngleLeft} />
       </Link>

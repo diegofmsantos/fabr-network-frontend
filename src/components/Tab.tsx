@@ -5,7 +5,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useState } from "react"
 import { Radio } from "lucide-react"
-import { useTemporadaStore } from '@/stores/temporadaStore'
+import { useLigaAtiva } from '@/hooks/useLigaAtiva'
 import { useJanelaRedzone } from '@/hooks/useJanelaRedzone'
 
 export const Tab = () => {
@@ -13,13 +13,8 @@ export const Tab = () => {
   const [isAboutOpen, setIsAboutOpen] = useState(false)
   const { isLive } = useJanelaRedzone()
 
-  const temporada = useTemporadaStore((s) => s.temporada)
-  const divisao = useTemporadaStore((s) => s.divisao)
-  const hasHydrated = useTemporadaStore((s) => s.hasHydrated)
-
-  const divSlug = (hasHydrated ? divisao : 'D1').toLowerCase()
-  const tempAtual = hasHydrated ? temporada : '2026'
-  const tabelaUrl = `/tabela/${divSlug}/${tempAtual}/temporada-regular`
+  // mesma URL das abas do desktop: leva à edição histórica quando houver uma escolhida
+  const { tabelaUrl } = useLigaAtiva()
 
   const isHomeRoute = pathname === "/"
   const isRankingRoute = pathname.includes("/ranking")

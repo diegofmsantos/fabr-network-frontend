@@ -189,8 +189,8 @@ export default function JogoDetalhesPage() {
   }
 
   return (
-    <div className="lg:ml-32 xl:ml-60 2xl:ml-[550px] absolute overflow-x-hidden md:ml-4">
-      <div className="xl:w-[900px] md:pt-2 xl:ml-[170px] z-50 xl:pt-12 xl:mt-0">
+    <div className="lg:ml-32 absolute overflow-x-hidden md:ml-4 xl:static xl:ml-0 xl:w-full xl:px-3">
+      <div className="md:pt-2 z-50 xl:pt-6">
         <div className="mb-2 relative mt-24 ml-2 xl:mt-0">
           <button
             onClick={() => router.back()}

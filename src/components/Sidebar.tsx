@@ -1,199 +1,104 @@
 /**
- * Sidebar.tsx — atualizado para D1/D2
- * Substitui: src/components/Sidebar.tsx (frontend de exibição)
- *
- * MUDANÇAS:
- *  - Remove `temporadaAtual = 2025` hardcoded
- *  - Lê temporada + divisao do store para montar o link da Tabela
- *  - Importa TemporadaSelector já existente (que agora tem D1/D2)
+ * Sidebar (desktop): logo, seletor de ano, ligas do ano e banner do Instagram.
+ * A navegação entre seções fica nas abas do topo (MenuAbas).
  */
 "use client"
 
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
-import { ChevronDown, ChevronRight } from 'lucide-react'
-import { useTemporadaStore } from '@/stores/temporadaStore'
-import { TemporadaSelector } from '@/components/ui/TemporadaSelector'
-import { useJanelaRedzone } from '@/hooks/useJanelaRedzone'
+import { ChevronDown } from 'lucide-react'
+import { useLigaAtiva } from '@/hooks/useLigaAtiva'
+import { ANOS_SELETOR } from '@/utils/historico'
 import { InstagramBanner } from '@/components/ui/InstagramBanner'
 
 interface SidebarProps {
     className?: string
 }
 
-export const Sidebar: React.FC<SidebarProps> = ({ className = '' }) => {
-    const pathname = usePathname()
-    const [activeItem, setActiveItem] = useState('')
-    const [expandedItems, setExpandedItems] = useState<string[]>([])
-
-    const temporada = useTemporadaStore((s) => s.temporada)
-    const divisao = useTemporadaStore((s) => s.divisao)
-    const hasHydrated = useTemporadaStore((s) => s.hasHydrated)
-    const { isLive } = useJanelaRedzone()
-
-    // URL base da tabela baseada na liga ativa
-    const divSlug = (hasHydrated ? divisao : 'D1').toLowerCase()
-    const tempAtual = hasHydrated ? temporada : '2026'
-    const tabelaUrl = `/tabela/${divSlug}/${tempAtual}/temporada-regular`
+function SeletorAno() {
+    const { ano, escolherAno } = useLigaAtiva()
+    const [aberto, setAberto] = useState(false)
+    const ref = useRef<HTMLDivElement>(null)
 
     useEffect(() => {
-        if (pathname?.includes('/ranking')) {
-            setActiveItem('ranking')
-            if (!expandedItems.includes('ranking')) setExpandedItems(prev => [...prev, 'ranking'])
-        } else if (pathname?.includes('/compare')) {
-            setActiveItem('compare')
-            if (!expandedItems.includes('compare')) setExpandedItems(prev => [...prev, 'compare'])
-        } else if (pathname?.includes('/noticia')) {
-            setActiveItem('noticias')
-        } else if (pathname?.includes('/redzone')) {
-            setActiveItem('redzone')
-        } else if (pathname?.includes('/mercado')) {
-            setActiveItem('mercado')
-        } else if (pathname?.includes('/tabela')) {
-            setActiveItem('tabela')
-        } else {
-            setActiveItem('equipes')
-        }
-    }, [pathname])
-
-    const toggleExpanded = (itemId: string) => {
-        setExpandedItems(prev =>
-            prev.includes(itemId) ? prev.filter(id => id !== itemId) : [...prev, itemId]
-        )
-    }
-
-    const isRankingExpanded = expandedItems.includes('ranking')
-    const isRankingJogadores = pathname === '/ranking'
-    const isRankingTimes = pathname?.includes('/ranking/times')
-    const isCompareExpanded = expandedItems.includes('compare')
-    const isCompareJogadores = pathname === '/compare/jogadores'
-    const isCompareTimes = pathname?.includes('/compare/times')
+        if (!aberto) return
+        const fora = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) setAberto(false) }
+        const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setAberto(false) }
+        document.addEventListener('mousedown', fora)
+        document.addEventListener('keydown', esc)
+        return () => { document.removeEventListener('mousedown', fora); document.removeEventListener('keydown', esc) }
+    }, [aberto])
 
     return (
-        <aside className={`hidden xl:flex flex-col w-80 h-[800px] bg-black fixed left-32 top-10 bottom-28 rounded-lg z-40 xl:w-72 xl:left-16 2xl:w-96 2xl:left-32 ${className}`}>
-            <div className="flex justify-center items-center">
-                <Link href="/">
+        <div ref={ref} className="relative">
+            <button
+                type="button"
+                aria-haspopup="listbox"
+                aria-expanded={aberto}
+                onClick={() => setAberto((v) => !v)}
+                className="relative flex w-full items-start justify-center rounded-md px-4 text-xl font-extrabold italic tracking-[-1px] text-gray-400 transition-colors hover:text-white"
+            >
+                <span>{ano}</span>
+                <ChevronDown className={`absolute right-4 top-[5px] h-[18px] w-[18px] transition-transform duration-200 ${aberto ? 'rotate-180' : ''}`} strokeWidth={2.5} />
+            </button>
+            {aberto && (
+                <div role="listbox" aria-label="Temporada" className="absolute left-0 right-0 top-full z-50 mt-2 grid grid-cols-4 gap-1 rounded-md bg-[#333333] p-2 shadow-lg">
+                    {ANOS_SELETOR.map((a) => (
+                        <button
+                            key={a}
+                            type="button"
+                            role="option"
+                            aria-selected={a === ano}
+                            onClick={() => { escolherAno(a); setAberto(false) }}
+                            className={`rounded-md py-3 text-base font-extrabold italic tracking-[-1px] transition-colors ${a === ano ? 'bg-[#00C700] text-black' : 'text-gray-400 hover:text-white'}`}
+                        >
+                            {a}
+                        </button>
+                    ))}
+                </div>
+            )}
+        </div>
+    )
+}
+
+export const Sidebar: React.FC<SidebarProps> = ({ className = '' }) => {
+    const { ligas, ehAtiva, escolher } = useLigaAtiva()
+
+    return (
+        <aside className={`hidden xl:flex flex-col bg-black fixed top-10 rounded-lg z-40 xl:w-72 xl:left-16 xl:h-[min(800px,calc(100vh-80px))] 2xl:w-96 2xl:left-[calc(50%-728px)] 2xl:h-[calc(100vh-80px)] ${className}`}>
+            <div className="flex justify-center items-center px-6 pt-11 pb-6">
+                <Link href="/" className="block w-full">
                     <Image
-                        src="/assets/logo-fabr-color.png"
+                        src="/assets/logo-fabr-sidebar.webp"
                         alt="FABR Network"
-                        width={200}
-                        height={100}
+                        width={304}
+                        height={53}
                         priority
                         quality={85}
-                        className="w-auto h-auto"
+                        className="w-full h-auto"
                     />
                 </Link>
             </div>
 
-            {/* Seletor de liga */}
-            <div className="flex justify-center mb-2">
-                <TemporadaSelector />
+            <div className="px-6">
+                <SeletorAno />
             </div>
 
-            <nav className="flex flex-col px-6 gap-4">
-                <Link
-                    href="/"
-                    className={`text-xl uppercase font-extrabold italic tracking-[-1px] py-2 px-6 rounded-lg flex items-center 
-            transition-colors duration-300 hover:bg-[#373740] ${activeItem === 'equipes' ? 'bg-[#373740] text-[#63E300]' : 'text-white'}`}
-                >
-                    Equipes
-                </Link>
+            <div className="mx-6 my-6 border-t border-white/10" />
 
-                <div>
+            <div className="flex flex-col gap-4 mb-6 px-6">
+                {ligas.map((l) => (
                     <button
-                        onClick={() => toggleExpanded('ranking')}
-                        className={`w-full text-xl uppercase font-extrabold italic tracking-[-1px] py-2 px-6 rounded-lg flex items-center justify-between
-              transition-colors duration-300 hover:bg-[#373740] ${activeItem === 'ranking' ? 'bg-[#373740] text-[#63E300]' : 'text-white'}`}
+                        key={l.tipo === 'hist' ? `${l.ano}-${l.slug}` : `${l.divisao}-${l.temporada}`}
+                        type="button"
+                        onClick={() => escolher(l)}
+                        className={`w-full h-12 rounded-md border border-white/50 text-white text-lg font-extrabold italic uppercase tracking-[-1px] transition-colors duration-300 hover:bg-white/10 ${ehAtiva(l) ? 'bg-white/20' : 'bg-transparent'}`}
                     >
-                        <span>Rankings</span>
-                        {isRankingExpanded ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
+                        {l.nome}
                     </button>
-
-                    {isRankingExpanded && (
-                        <div className="ml-6 mt-2 space-y-2">
-                            <Link
-                                href="/ranking"
-                                className={`block text-lg uppercase font-extrabold italic tracking-[-1px] py-2 px-4 rounded-lg transition-colors duration-300 hover:bg-[#373740]
-                  ${isRankingJogadores ? 'bg-[#373740] text-[#63E300]' : 'text-gray-300 hover:text-[#63E300]'}`}
-                            >
-                                Jogadores
-                            </Link>
-                            <Link
-                                href="/ranking/times"
-                                className={`block text-lg uppercase font-extrabold italic tracking-[-1px] py-2 px-4 rounded-lg transition-colors duration-300 hover:bg-[#373740]
-                  ${isRankingTimes ? 'bg-[#373740] text-[#63E300]' : 'text-gray-300 hover:text-[#63E300]'}`}
-                            >
-                                Times
-                            </Link>
-                        </div>
-                    )}
-                </div>
-
-                <Link
-                    href={tabelaUrl}
-                    className={`text-xl uppercase font-extrabold italic tracking-[-1px] py-2 px-6 rounded-lg flex items-center 
-            transition-colors duration-300 hover:bg-[#373740] ${activeItem === 'tabela' ? 'bg-[#373740] text-[#63E300]' : 'text-white'}`}
-                >
-                    Tabela
-                </Link>
-
-                <div>
-                    <button
-                        onClick={() => toggleExpanded('compare')}
-                        className={`w-full text-xl uppercase font-extrabold italic tracking-[-1px] py-2 px-6 rounded-lg flex items-center justify-between
-              transition-colors duration-300 hover:bg-[#373740] ${activeItem === 'compare' ? 'bg-[#373740] text-[#63E300]' : 'text-white'}`}
-                    >
-                        <span>Compare</span>
-                        {isCompareExpanded ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
-                    </button>
-
-                    {isCompareExpanded && (
-                        <div className="ml-6 mt-2 space-y-2">
-                            <Link
-                                href="/compare"
-                                className={`block text-lg uppercase font-extrabold italic tracking-[-1px] py-2 px-4 rounded-lg transition-colors duration-300 hover:bg-[#373740]
-                  ${isCompareJogadores ? 'bg-[#373740] text-[#63E300]' : 'text-gray-300 hover:text-[#63E300]'}`}
-                            >
-                                Jogadores
-                            </Link>
-                            <Link
-                                href="/compare/times"
-                                className={`block text-lg uppercase font-extrabold italic tracking-[-1px] py-2 px-4 rounded-lg transition-colors duration-300 hover:bg-[#373740]
-                  ${isCompareTimes ? 'bg-[#373740] text-[#63E300]' : 'text-gray-300 hover:text-[#63E300]'}`}
-                            >
-                                Times
-                            </Link>
-                        </div>
-                    )}
-                </div>
-
-                <Link
-                    href="/noticias"
-                    className={`text-xl uppercase font-extrabold italic tracking-[-1px] py-2 px-6 rounded-lg flex items-center
-            transition-colors duration-300 hover:bg-[#373740] ${activeItem === 'noticias' ? 'bg-[#373740] text-[#63E300]' : 'text-white'}`}
-                >
-                    Notícias
-                </Link>
-
-                <Link
-                    href="/redzone"
-                    className={`text-xl uppercase font-extrabold italic tracking-[-1px] py-2 px-6 rounded-lg flex items-center gap-2
-            transition-colors duration-300 hover:bg-[#373740] ${activeItem === 'redzone' ? 'bg-[#373740]' : ''} ${isLive ? 'animate-live-blink' : activeItem === 'redzone' ? 'text-[#63E300]' : 'text-white'}`}
-                >
-                    {isLive && <span className="w-2.5 h-2.5 rounded-full animate-live-blink-bg" />}
-                    Redzone
-                </Link>
-
-                <Link
-                    href="/mercado"
-                    className={`text-xl uppercase font-extrabold italic tracking-[-1px] py-2 px-6 rounded-lg flex items-center 
-            transition-colors duration-300 hover:bg-[#373740] ${activeItem === 'mercado' ? 'bg-[#373740] text-[#63E300]' : 'text-white'}`}
-                >
-                    Mercado
-                </Link>
-            </nav>
+                ))}
+            </div>
 
             <div className="mt-auto px-6 pb-6">
                 <InstagramBanner variant="compact" />
