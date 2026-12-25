@@ -62,7 +62,7 @@ export function DestaquesHome() {
 
                         {d.logo ? (
                             <span className="relative flex justify-center sm:justify-start">
-                                <Image src={d.logo} alt={d.titulo} width={320} height={72} className="h-auto w-full max-w-[280px] object-contain drop-shadow-[0_0_8px_rgba(255,213,74,0.35)] sm:h-14 sm:w-auto sm:max-w-none" />
+                                <Image src={d.logo} alt={d.titulo} width={320} height={72} className="h-auto w-full max-w-[190px] object-contain drop-shadow-[0_0_8px_rgba(255,213,74,0.35)] sm:h-14 sm:w-auto sm:max-w-none" />
                             </span>
                         ) : (
                         <span className="relative flex items-center gap-3">
@@ -84,7 +84,7 @@ export function DestaquesHome() {
                         )}
 
                         <span className={`relative flex items-center gap-1 rounded-lg px-3 py-1.5 text-sm font-extrabold uppercase italic text-black transition-colors sm:self-center ${d.logo
-                            ? 'self-center bg-gradient-to-r from-[#b8860b] via-[#ffd54a] to-[#f5d77a] px-5 py-2 shadow-[0_2px_10px_rgba(230,175,40,0.35)] group-hover:brightness-110'
+                            ? 'self-center bg-gradient-to-r from-[#b8860b] via-[#ffd54a] to-[#f5d77a] px-4 py-1.5 sm:px-5 sm:py-2 shadow-[0_2px_10px_rgba(230,175,40,0.35)] group-hover:brightness-110'
                             : 'self-start bg-[#63E300] group-hover:bg-[#50B800]'}`}>
                             {d.cta}
                             <ChevronRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
