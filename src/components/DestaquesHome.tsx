@@ -60,10 +60,13 @@ export function DestaquesHome() {
                     <span className="relative flex flex-col gap-3 overflow-hidden rounded-[11px] bg-black px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
                         <span aria-hidden className="pointer-events-none absolute -right-10 -top-12 h-32 w-32 rounded-full bg-[#ffd54a] opacity-20 blur-3xl" />
 
+                        {d.logo ? (
+                            <span className="relative flex justify-center sm:justify-start">
+                                <Image src={d.logo} alt={d.titulo} width={320} height={72} className="h-auto w-full max-w-[280px] object-contain drop-shadow-[0_0_8px_rgba(255,213,74,0.35)] sm:h-14 sm:w-auto sm:max-w-none" />
+                            </span>
+                        ) : (
                         <span className="relative flex items-center gap-3">
-                            {d.logo ? (
-                                <Image src={d.logo} alt={d.titulo} width={213} height={48} className="h-12 w-auto object-contain drop-shadow-[0_0_8px_rgba(255,213,74,0.35)]" />
-                            ) : d.times && (
+                            {d.times && (
                                 <span className="flex items-center gap-2">
                                     <Image src={ImageService.getTeamLogo(d.times[0])} alt={d.times[0]} width={64} height={64} className="h-16 w-16 object-contain drop-shadow-[0_0_8px_rgba(255,255,255,0.6)]" />
                                     <span className="text-sm font-black italic text-[#ffd54a]">x</span>
@@ -78,8 +81,11 @@ export function DestaquesHome() {
                                 <span className="mt-1 text-xs text-gray-300">{d.subtitulo}</span>
                             </span>
                         </span>
+                        )}
 
-                        <span className="relative flex items-center gap-1 self-start rounded-lg bg-[#63E300] px-3 py-1.5 text-sm font-extrabold uppercase italic text-black transition-colors group-hover:bg-[#50B800] sm:self-center">
+                        <span className={`relative flex items-center gap-1 rounded-lg px-3 py-1.5 text-sm font-extrabold uppercase italic text-black transition-colors sm:self-center ${d.logo
+                            ? 'self-center bg-gradient-to-r from-[#b8860b] via-[#ffd54a] to-[#f5d77a] px-5 py-2 shadow-[0_2px_10px_rgba(230,175,40,0.35)] group-hover:brightness-110'
+                            : 'self-start bg-[#63E300] group-hover:bg-[#50B800]'}`}>
                             {d.cta}
                             <ChevronRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                         </span>
