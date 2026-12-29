@@ -139,3 +139,32 @@ body {
 .animate-live-blink-bg {
   animation: live-blink-bg 1s steps(1) infinite;
 }
+/* ===== Redesign 2027 (protótipo fabrnetwork2027) ===== */
+/* ícones do menu: capacete e camisa recortados como máscara, na cor do texto */
+.hicon{display:inline-block;width:24px;height:20px;flex:none;background:currentColor;-webkit-mask:url(/assets/ui/capacete-mask.webp) center/contain no-repeat;mask:url(/assets/ui/capacete-mask.webp) center/contain no-repeat}
+.jicon{display:inline-block;width:18px;height:23px;flex:none;background:currentColor;-webkit-mask:url(/assets/ui/camisa-mockup.webp) center/contain no-repeat;mask:url(/assets/ui/camisa-mockup.webp) center/contain no-repeat}
+/* mockup de camisa recolorido pela cor do time (--jc) */
+.jersey{position:relative;aspect-ratio:300/388;container-type:inline-size;background:var(--jc,#999);-webkit-mask:url(/assets/ui/camisa-mockup.webp) center/100% 100% no-repeat;mask:url(/assets/ui/camisa-mockup.webp) center/100% 100% no-repeat}
+.jersey::before{content:"";position:absolute;inset:0;background:url(/assets/ui/camisa-mockup.webp) center/100% 100% no-repeat;mix-blend-mode:multiply;filter:brightness(1.15)}
+.jersey .n{position:absolute;left:47%;top:57%;transform:translate(-50%,-50%);font-weight:800;font-style:italic;font-size:34cqw;line-height:1;color:var(--jn,#fff);letter-spacing:-.04em}
+/* títulos de grupo ("• REGIONAL SERRAMAR") */
+.titulo-grupo{text-transform:uppercase;font-size:.875rem;line-height:1.25rem;font-weight:700;margin-bottom:28px}
+.titulo-grupo::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:middle}
+/* bandeiras de idioma */
+.lang-btn{border-radius:6px;overflow:hidden;line-height:0;border:2px solid transparent;filter:grayscale(1);opacity:.65;transition:filter .2s,opacity .2s,border-color .15s;cursor:pointer}
+.lang-btn:hover{filter:none;opacity:1}
+.lang-btn.on{filter:none;opacity:1;border-color:#fff}
+/* detalhes do Rating: no celular a lista fica recolhida com "Ver" */
+.rt-det .rt-ver{display:none}
+@media(max-width:640px){.rt-det:not(.rt-open) .rt-extra{display:none!important}.rt-det:not(.rt-open) .rt-ver{display:block}}
+/* agenda em lista */
+.ag-row{display:grid;grid-template-columns:84px 480px minmax(100px,1fr) 112px;gap:10px;align-items:center;padding:12px 16px;border-top:1px solid #eee;background:#fff}
+.ag-cab{padding:8px 16px;font-size:12px;font-weight:800;color:#6b7280;letter-spacing:.4px;background:#fff;border-top:0}
+.ag-s{text-align:center}.ag-a{text-align:right}.ag-a a{font-size:12px;white-space:nowrap}
+@media(max-width:1100px){.ag-row{grid-template-columns:84px minmax(0,1fr) minmax(90px,.6fr) 112px}}
+@media(max-width:760px){.ag-row{grid-template-columns:1fr;row-gap:6px}.ag-b{justify-self:start}.ag-l,.ag-a{grid-column:1/-1}.ag-a{text-align:left}.ag-cab .ag-l{display:none}}
+/* estrelas de título com tooltip */
+.tt{position:relative;display:inline-flex}
+.tt::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:#111;color:#fff;font-size:12px;font-weight:700;padding:4px 8px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s;z-index:20;font-style:normal}
+.tt:hover::after{opacity:1}
+a.tt{transition:transform .12s}a.tt:hover{transform:scale(1.18)}

@@ -2,10 +2,10 @@ import type { Metadata } from "next"
 import "./globals.css"
 import { Poppins } from "next/font/google"
 import Image from "next/image"
-import { Tab } from "@/components/Tab"
 import Link from "next/link"
 import { Analytics } from '@vercel/analytics/react'
 import { Suspense } from "react"
+import Script from "next/script"
 import { QueryProvider } from "@/providers/query-provider"
 import Sidebar from "@/components/Sidebar"
 import { TemporadaSelector } from "@/components/ui/TemporadaSelector"
@@ -68,21 +68,21 @@ export default function RootLayout({
         <link rel="shortcut icon" href="/assets/favicon.png" type="image/x-icon" />
       </head>
       <body className="bg-[#ECECEC]">
-        <header className="w-full h-20 bg-black flex justify-between items-center px-4 fixed z-50 xl:hidden">
-          <Link href="/" className="w-36 h-16 flex justify-center items-center sm:w-40">
-            <Image
-              src="/assets/logo-fabr-color.png"
-              alt="Fabr Network Logo"
-              width={190}
-              height={95}
-              className="w-full h-auto object-contain"
-              priority
-              quality={85}
-            />
-          </Link>
-          <TemporadaSelector />
-        </header>
         <QueryProvider>
+          <header className="w-full h-16 bg-black flex justify-between items-center gap-3 px-4 xl:hidden">
+            <Link href="/" className="w-32 shrink-0 flex justify-center items-center sm:w-40">
+              <Image
+                src="/assets/logo-fabr-color.png"
+                alt="Fabr Network Logo"
+                width={190}
+                height={95}
+                className="w-full h-auto object-contain"
+                priority
+                quality={85}
+              />
+            </Link>
+            <TemporadaSelector />
+          </header>
           <Sidebar />
           {/* coluna de conteúdo: no desktop fica à direita do sidebar, com a barra do topo (banner + abas) */}
           <div className="xl:ml-[384px] xl:w-[calc(100%-400px)] xl:max-w-[900px] 2xl:ml-[calc(50%-312px)] 2xl:w-[1040px] 2xl:max-w-none">
@@ -91,9 +91,10 @@ export default function RootLayout({
               {children}
             </Suspense>
           </div>
-          <Tab />
         </QueryProvider>
         <Analytics />
+        {/* tradução da interface (PT · EN · ES), mesma camada do protótipo */}
+        <Script src="/i18n/traducao.js" strategy="afterInteractive" />
       </body>
     </html>
   )

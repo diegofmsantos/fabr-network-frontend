@@ -2,7 +2,7 @@
 
 import { usePathname, useRouter } from 'next/navigation'
 import { useTemporadaStore, LIGA_PADRAO } from '@/stores/temporadaStore'
-import { ligasDoAno, urlTabelaHistorica, type OpcaoLiga } from '@/utils/historico'
+import { ligasDoAno, urlTabelaHistorica, useIndiceHistorico, type OpcaoLiga } from '@/utils/historico'
 
 /** Liga ativa (banco ou histórico) e ações para trocá-la. */
 export function useLigaAtiva() {
@@ -14,6 +14,7 @@ export function useLigaAtiva() {
   const hasHydrated = useTemporadaStore((s) => s.hasHydrated)
   const setLiga = useTemporadaStore((s) => s.setLiga)
   const setHistorico = useTemporadaStore((s) => s.setHistorico)
+  const { data: indice } = useIndiceHistorico()
 
   const hist = hasHydrated ? historico : null
   const temp = hasHydrated ? temporada : LIGA_PADRAO.temporada
@@ -43,12 +44,12 @@ export function useLigaAtiva() {
   }
 
   const escolherAno = (a: string) => {
-    const ligas = ligasDoAno(a)
+    const ligas = ligasDoAno(a, indice)
     if (!ligas.length) return
     // mantém a mesma liga quando ela existe no novo ano (ex.: Liga BFA 2023 → 2022)
-    const atual = ligasDoAno(ano).find(ehAtiva)
+    const atual = ligasDoAno(ano, indice).find(ehAtiva)
     escolher(ligas.find((l) => l.nome === atual?.nome) ?? ligas[0])
   }
 
-  return { ano, historico: hist, temporada: temp, divisao: div, tabelaUrl, ligas: ligasDoAno(ano), ehAtiva, escolher, escolherAno }
+  return { ano, historico: hist, temporada: temp, divisao: div, tabelaUrl, ligas: ligasDoAno(ano, indice), indice, ehAtiva, escolher, escolherAno }
 }

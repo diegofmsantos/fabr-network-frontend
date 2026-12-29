@@ -15,8 +15,8 @@ const valor = (o: OpcaoLiga) => (o.tipo === 'hist' ? `h|${o.ano}|${o.slug}` : `d
 const rotulo = (o: OpcaoLiga) => (o.tipo === 'db' ? `${o.divisao} — ${o.temporada}` : `${o.nome} ${o.ano}`)
 
 export function TemporadaSelector({ className = '' }: Props) {
-  const { ligas, ehAtiva, escolher } = useLigaAtiva()
-  const todas = ANOS_SELETOR.map((ano) => ({ ano, ligas: ligasDoAno(ano) }))
+  const { ligas, ehAtiva, escolher, indice } = useLigaAtiva()
+  const todas = ANOS_SELETOR.map((ano) => ({ ano, ligas: ligasDoAno(ano, indice) }))
   const atual = ligas.find(ehAtiva)
 
   const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {

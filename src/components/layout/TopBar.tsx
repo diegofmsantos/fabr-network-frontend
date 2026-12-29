@@ -1,11 +1,10 @@
 "use client"
 
 import { useEffect, useRef } from 'react'
-import { DestaquesHome } from '@/components/DestaquesHome'
 import { MenuAbas } from './MenuAbas'
 
 /**
- * Barra fixa do topo (desktop): banner de destaque + abas do menu.
+ * Barra fixa do topo com a faixa de abas do menu (como o #topbar do protótipo).
  * Publica a altura em --topbar-h para os cabeçalhos "sticky" das páginas ficarem logo abaixo dela.
  */
 export function TopBar() {
@@ -22,8 +21,7 @@ export function TopBar() {
     }, [])
 
     return (
-        <div ref={ref} className="hidden xl:block sticky top-0 z-50 bg-[#ECECEC] pt-10 pb-3 px-3">
-            <DestaquesHome className="mb-4" />
+        <div ref={ref} id="topbar" className="sticky top-0 z-50 bg-[#ECECEC] pt-3 pb-3 px-3 xl:pt-10">
             <MenuAbas />
         </div>
     )

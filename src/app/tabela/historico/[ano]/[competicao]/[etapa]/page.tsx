@@ -8,7 +8,7 @@ import { Loading } from '@/components/ui/Loading'
 import { LogoHist } from '@/components/Historico/LogoHist'
 import { useTemporadaStore } from '@/stores/temporadaStore'
 import {
-    useEdicaoHistorica, urlTabelaHistorica, competicaoDoIndice, dataBR, corConferencia,
+    useEdicaoHistorica, urlTabelaHistorica, dataBR, corConferencia,
     type EdicaoHistoricaDados, type GrupoHist, type JogoHist,
 } from '@/utils/historico'
 
@@ -144,7 +144,7 @@ function TemporadaRegular({ ed, jogos }: { ed: EdicaoHistoricaDados; jogos: Jogo
                     <TabelaGrupo key={i} g={g} ed={ed} mostraGrupo={!!g.grupo && (!g.conferencia || gruposPorConf[g.conferencia] > 1)} />
                 ))}
             </div>
-            <div className="overflow-y-auto rounded-lg border bg-white p-3 shadow-sm lg:sticky lg:top-24 lg:max-h-[calc(100vh-120px)] lg:min-w-[280px] lg:flex-[1_1_0] xl:top-[calc(var(--topbar-h,180px)+96px)] xl:max-h-[calc(100vh-var(--topbar-h,180px)-120px)]">
+            <div className="overflow-y-auto rounded-lg border bg-white p-3 shadow-sm lg:sticky lg:top-[calc(var(--topbar-h,80px)+16px)] lg:max-h-[calc(100vh-var(--topbar-h,80px)-32px)] lg:min-w-[280px] lg:flex-[1_1_0]">
                 <AgendaSemanas ed={ed} jogos={jogos} />
             </div>
         </div>
@@ -262,8 +262,8 @@ export default function TabelaHistoricaPage() {
     // a URL manda: deixa o seletor de liga nesta edição
     // (só edições que existem no índice: um link errado não pode virar a liga salva)
     useEffect(() => {
-        if (competicaoDoIndice({ ano, slug })) setHistorico({ ano, slug })
-    }, [ano, slug, setHistorico])
+        if (ed) setHistorico({ ano, slug })
+    }, [ed, ano, slug, setHistorico])
 
     useEffect(() => {
         if (ed) document.title = `FABR Network - ${ed.competicao} ${ed.ano}`
@@ -290,11 +290,11 @@ export default function TabelaHistoricaPage() {
     }
 
     return (
-        <div className="min-h-screen bg-[#ECECEC] pt-20 xl:pt-0">
-            <div className="sticky top-20 z-30 w-full border-b border-gray-300 bg-[#ECECEC] px-3 pb-4 pt-1 xl:top-[var(--topbar-h,180px)]">
+        <div className="min-h-screen bg-[#ECECEC]">
+            <div className="w-full border-b border-gray-300 bg-[#ECECEC] px-3 pb-4 pt-1">
                 <div className="flex items-center justify-between gap-4">
                     {btn(idx - 1, <ChevronLeft className="h-5 w-5" />)}
-                    <h1 className="text-center text-[19px] font-extrabold italic leading-[55px] tracking-[-2px] text-black min-[375px]:text-[22px] min-[425px]:text-[26px] md:text-3xl xl:text-4xl">
+                    <h1 className="text-center text-[19px] font-extrabold italic leading-[55px] tracking-[-2px] text-black min-[375px]:text-[22px] min-[425px]:text-[26px]">
                         {idx === 0 ? <>TEMPORADA <span className="ml-2">REGULAR</span></> : etapa.nome.toUpperCase()}
                     </h1>
                     {btn(idx + 1, <ChevronRight className="h-5 w-5" />)}

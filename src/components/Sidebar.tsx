@@ -1,5 +1,5 @@
 /**
- * Sidebar (desktop): logo, seletor de ano, ligas do ano e banner do Instagram.
+ * Sidebar (desktop): logo, seletor de ano, ligas do ano e bandeiras de idioma (como no protótipo).
  * A navegação entre seções fica nas abas do topo (MenuAbas).
  */
 "use client"
@@ -10,7 +10,7 @@ import Link from 'next/link'
 import { ChevronDown } from 'lucide-react'
 import { useLigaAtiva } from '@/hooks/useLigaAtiva'
 import { ANOS_SELETOR } from '@/utils/historico'
-import { InstagramBanner } from '@/components/ui/InstagramBanner'
+import { BandeirasIdioma } from '@/components/layout/Idioma'
 
 interface SidebarProps {
     className?: string
@@ -100,9 +100,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ className = '' }) => {
                 ))}
             </div>
 
-            <div className="mt-auto px-6 pb-6">
-                <InstagramBanner variant="compact" />
-            </div>
+            <BandeirasIdioma className="mt-auto flex items-center justify-center gap-6 px-6 pb-6" />
         </aside>
     )
 }

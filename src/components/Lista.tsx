@@ -5,24 +5,15 @@ import Link from "next/link"
 import { motion } from "framer-motion"
 import { useEffect, useMemo, useState } from "react"
 import { Loading } from "./ui/Loading"
-import { DestaquesHome } from "./DestaquesHome"
 import { ListaHistorica } from "./Historico/ListaHistorica"
 import { useTimes } from "@/hooks/useTimes"
 import { useTemporada } from "@/hooks/queries"
 import { useHistoricoAtivo } from "@/stores/temporadaStore"
 
-// no desktop o banner de destaque fica na barra do topo; aqui ele aparece só no celular/tablet
-const Topo = () => (
-    <div className="max-w-[800px] container px-3 pt-[230px] md:pt-[180px] lg:ml-32 xl:hidden">
-        <DestaquesHome />
-    </div>
-)
-
 export const Lista = () => {
     const historico = useHistoricoAtivo()
     if (historico) return (
         <div className="flex flex-col w-full">
-            <Topo />
             <ListaHistorica ano={historico.ano} slug={historico.slug} />
         </div>
     )
@@ -59,18 +50,16 @@ const ListaAtual = () => {
     }
 
 
-    if (isLoading) return <div className="text-center text-black pt-56 lg:pt-32"><Loading /></div>
-    if (error) return <div className="text-center text-black pt-56 lg:pt-32">Erro ao carregar times.</div>
-    if (!times || times.length === 0) return <div className="text-center text-black pt-56 lg:pt-32">Nenhum time encontrado para a temporada {selectedTemporada}.</div>
+    if (isLoading) return <div className="text-center text-black pt-10"><Loading /></div>
+    if (error) return <div className="text-center text-black pt-10">Erro ao carregar times.</div>
+    if (!times || times.length === 0) return <div className="text-center text-black pt-10">Nenhum time encontrado para a temporada {selectedTemporada}.</div>
 
     return (
         <div className="flex flex-col w-full">
 
-            <Topo />
 
             <motion.div
-                className="max-w-[800px] grid grid-cols-3 gap-4 px-3 pt-6 pb-20 container bg-[#ECECEC] relative
-                min-[400px]:grid-cols-4 md:grid-cols-5 md:gap-5 lg:ml-32 xl:ml-0 xl:max-w-none"
+                className="grid grid-cols-3 gap-3 px-3 pt-6 pb-20 bg-[#ECECEC] relative min-[400px]:grid-cols-4 min-[400px]:gap-4 md:grid-cols-5 md:gap-5"
                 initial="hidden"
                 animate="visible"
                 variants={{ visible: { transition: { staggerChildren: 0.1 } } }}
