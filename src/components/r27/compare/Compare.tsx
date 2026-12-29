@@ -8,7 +8,7 @@ import { useTimes } from '@/hooks/useTimes'
 import { Loading } from '@/components/ui/Loading'
 import { logoTime } from '@/lib/jogosTemporada'
 import { Camisa } from '@/components/r27/time/ListaJogadores'
-import { BLOCOS, listaRanking, useBox, type Cat } from '@/components/r27/ranking/dados'
+import { BLOCOS, listaRanking, useBoxLiga, type Cat } from '@/components/r27/ranking/dados'
 import { historiaDados, ratingDados, titulosDados, useBaseHistoria } from '@/components/r27/ranking/historia'
 import type { Jogador, Time } from '@/types'
 
@@ -233,10 +233,11 @@ const pv = (v: string) => { const s = String(v).replace('%', '').replace(',', '.
 export function CompareJogadores() {
     const router = useRouter()
     const sp = useSearchParams()
-    const { temporada, divisao, historico } = useLigaAtiva()
-    const ativo = !historico && (temporada === '2025' || temporada === '2026')
-    const tq = useTimes(ativo ? temporada : '2026', divisao)
-    const box = useBox(ativo ? temporada : '', divisao, 'inteira')
+    const box = useBoxLiga('inteira')
+    const ativo = !!box.ano, temporada = box.ano
+    const tq0 = useTimes(box.ano || '2026', box.div)
+    // no histórico (2024), só os times da edição escolhida
+    const tq = { isLoading: tq0.isLoading, data: box.nomes ? tq0.data?.filter((t) => box.nomes!.has(t.nome)) : tq0.data }
     useEffect(() => { document.title = 'FABR Network - Compare Jogadores' }, [])
     const pos = POS.includes(sp.get('pos') ?? '') ? sp.get('pos')! : 'QB'
     const ST = useMemo(() => {
@@ -247,16 +248,16 @@ export function CompareJogadores() {
     }, [box.data])
     const times: Record<string, Time> = useMemo(() => Object.fromEntries((tq.data ?? []).map((t) => [t.nome, t])), [tq.data])
 
-    if (!ativo) return <div style={{ maxWidth: 880, margin: '0 auto', padding: '40px 12px', textAlign: 'center', color: '#6b7280' }}>O comparativo de jogadores existe apenas para as temporadas 2025 e 2026.</div>
+    if (!ativo) return <div style={{ maxWidth: 880, margin: '0 auto', padding: '40px 12px', textAlign: 'center', color: '#6b7280' }}>O comparativo de jogadores existe apenas para as temporadas 2024, 2025 e 2026.</div>
     if (tq.isLoading || box.isLoading) return <div className="pt-10 text-center"><Loading /></div>
 
-    type P = { n: string; time: string; st: Record<string, { v: number; txt: string; pos: number }> }
+    type P = { n: string; time: string; camisa?: string; st: Record<string, { v: number; txt: string; pos: number }> }
     const lista: P[] = [], vistos: Record<string, 1> = {}
     ;(tq.data ?? []).forEach((t) => ((t.jogadores ?? []) as unknown as Jogador[]).forEach((j) => {
         const ps = j.posicao
         if (!(ps === pos || (ps === 'K/P' && (pos === 'K' || pos === 'P'))) || vistos[j.nome]) return
         vistos[j.nome] = 1
-        lista.push({ n: j.nome, time: t.nome, st: ST[j.nome + '|' + t.nome] || {} })
+        lista.push({ n: j.nome, time: t.nome, camisa: j.camisa, st: ST[j.nome + '|' + t.nome] || {} })
     }))
     const nStat = (p: P) => Object.keys(p.st).length
     const slug0 = BLOCOS[(CATS_POS[pos] || [])[0]]?.[0]?.[1]
@@ -276,7 +277,7 @@ export function CompareJogadores() {
         const partes = p.n.split(' ')
         return (
             <div className="max-sm:!min-h-[170px] max-sm:!p-3" style={{ flex: 1, minWidth: 0, background: cor(p.time), color: '#fff', borderRadius: 12, padding: '18px 20px', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', alignItems: lado === 'a' ? 'flex-start' : 'flex-end', textAlign: lado === 'a' ? 'left' : 'right', position: 'relative', overflow: 'hidden', minHeight: 190 }}>
-                <div style={{ position: 'absolute', top: 10, [lado === 'a' ? 'right' : 'left']: 14, filter: 'drop-shadow(0 6px 8px rgba(0,0,0,.3))' }}><Camisa className="max-sm:!h-[80px]" style={{ height: 150, width: 'auto', display: 'block' }} /></div>
+                <div style={{ position: 'absolute', top: 10, [lado === 'a' ? 'right' : 'left']: 14, filter: 'drop-shadow(0 6px 8px rgba(0,0,0,.3))' }}><Camisa className="max-sm:!h-[80px]" style={{ height: 150, width: 'auto', display: 'block' }} time={p.time} arquivo={p.camisa} ano={temporada} /></div>
                 <div className="max-sm:!text-[17px]" style={{ fontSize: 28, fontWeight: 800, fontStyle: 'italic', lineHeight: 1.05, letterSpacing: -1, position: 'relative' }}>{partes[0]}<br /><span style={{ textTransform: 'uppercase' }}>{partes.slice(1).join(' ')}</span></div>
                 <div className="max-sm:!text-[11px]" style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 10, fontSize: 14, fontWeight: 600}}>
                     <span style={{ width: 34, height: 34, background: '#fff', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none' }}>
@@ -321,7 +322,7 @@ export function CompareJogadores() {
                 <p style={{ fontSize: 12, color: '#6b7280', marginTop: 10 }}>Média da disputa direta nas {slugs.length} {slugs.length === 1 ? 'estatística' : 'estatísticas'} abaixo. Nas negativas, menos é melhor.</p>
             </Card>}
             {blocos.length ? blocos : <Card tit="Estatísticas"><p style={{ color: '#6b7280', padding: '10px 0' }}>Sem estatísticas dos dois jogadores nesta posição nos rankings.</p></Card>}
-            <p style={{ fontSize: 12, color: '#6b7280', marginTop: 12, textAlign: 'center' }}>Números da Superliga {divisao} {temporada}, a partir dos rankings de jogadores. &quot;–&quot; indica que o atleta não aparece naquele ranking; o número pequeno é a posição no ranking. Nas estatísticas negativas (interceptações, sacks e fumbles), menos é melhor.</p>
+            <p style={{ fontSize: 12, color: '#6b7280', marginTop: 12, textAlign: 'center' }}>Números {box.nomes ? `de ${temporada}` : `da Superliga ${box.div} ${temporada}`}, a partir dos rankings de jogadores. &quot;–&quot; indica que o atleta não aparece naquele ranking; o número pequeno é a posição no ranking. Nas estatísticas negativas (interceptações, sacks e fumbles), menos é melhor.</p>
         </>
     }
     const itens: ItemBusca[] = ordem.map((p) => ({ v: p.n, t: p.n, s: p.time, img: logo(p.time) }))

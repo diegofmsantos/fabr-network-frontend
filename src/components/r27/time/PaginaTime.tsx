@@ -112,6 +112,8 @@ export function PaginaTime({ param }: { param: string }) {
     const atuais26 = useTimes('2026', 'D1'), atuais25 = useTimes('2025', 'D1')
     const ed = useEdicaoHistorica(historico?.ano, historico?.slug)
     const th = useTimesHistoricos()
+    // elenco de 2024 (planilha consolidada) fica no banco como temporada 2024, divisão D1
+    const t24 = useTimes(historico?.ano === '2024' ? '2024' : '', 'D1')
 
     const acha = (lista: Time[] | undefined, n: string) => (lista ?? []).find((t) => t.nome === n || createSlug(t.nome ?? '') === createSlug(n))
 
@@ -123,7 +125,7 @@ export function PaginaTime({ param }: { param: string }) {
     const bioHist = canon ? acha(atuais26.data, canon) ?? acha(atuais25.data, canon) ?? null : null
 
     const nome = H ? nomeHist : timeBanco?.nome ?? null
-    const carregando = H ? ed.isLoading || th.isLoading : d1.isLoading || d2.isLoading
+    const carregando = H ? ed.isLoading || th.isLoading || (historico!.ano === '2024' && t24.isLoading) : d1.isLoading || d2.isLoading
 
     useEffect(() => { if (nome) document.title = `FABR Network - ${nome}` }, [nome])
 
@@ -136,6 +138,7 @@ export function PaginaTime({ param }: { param: string }) {
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const tb = timeBanco as any
+    const elenco = H ? acha(historico!.ano === '2024' ? t24.data : [], nome) ?? null : tb
     const thn = H ? th.data?.[nome] : null
     const cor: string = H ? (bioHist?.cor ?? thn?.cor ?? '#6b7280') : tb.cor
     const sigla: string = H ? ed.data!.times[nome].sigla : tb.sigla
@@ -188,7 +191,7 @@ export function PaginaTime({ param }: { param: string }) {
 
             {tab === 'agenda' ? <AgendaTime nome={nome} historico={H} />
                 : tab === 'compactos' ? <CompactosTime nome={nome} historico={H} />
-                    : tab === 'jogadores' ? <ListaJogadores time={tb} cor={cor} setor={setor} base={base} historico={H} />
+                    : tab === 'jogadores' ? <ListaJogadores time={elenco} cor={cor} setor={setor} base={base} />
                         : (
                             <div className="mt-6 flex flex-col gap-8">
                                 {blocos.map((b) => (

@@ -12,6 +12,7 @@ export function useTimes(temporada: string = '2026', divisao?: string) {
   return useQuery<Time[]>({ 
     queryKey: [...queryKeys.times.list(temporada), divisaoAtiva],
     queryFn: () => TimesService.getTimes(temporada, divisaoAtiva),
+    enabled: !!temporada,
     staleTime: 1000 * 60 * 5,
     gcTime: 1000 * 60 * 10,
     retry: 2,

@@ -6,13 +6,12 @@ import { useEffect, useMemo } from 'react'
 import { useRouter } from 'next/navigation'
 import { useQuery } from '@tanstack/react-query'
 import { api } from '@/libs/axios'
-import { useLigaAtiva } from '@/hooks/useLigaAtiva'
 import { useTimes } from '@/hooks/useTimes'
 import { createSlug } from '@/utils/helpers/formatUrl'
 import { logoTime, urlJogo } from '@/lib/jogosTemporada'
 import { Loading } from '@/components/ui/Loading'
 import { Camisa } from '@/components/r27/time/ListaJogadores'
-import { BLOCOS, CATS, listaRanking, useBox } from '@/components/r27/ranking/dados'
+import { BLOCOS, CATS, listaRanking, useBoxLiga } from '@/components/r27/ranking/dados'
 import type { Jogador, Time } from '@/types'
 
 type LinhaLog = { id: number; data: string; casa: boolean; adversario: { nome: string; sigla: string; logo: string } | null; placarCasa: number | null; placarVisitante: number | null; vals: string[] }
@@ -20,13 +19,12 @@ type Logs = { time: string; numero: string; secoes: { sec: string; cols: string[
 
 export function PaginaJogador({ timeSlug, jogadorSlug }: { timeSlug: string; jogadorSlug: string }) {
     const router = useRouter()
-    const { temporada, divisao, historico } = useLigaAtiva()
-    const ano = historico ? '' : temporada
+    const box = useBoxLiga('inteira')
+    const { ano, div: divisao } = box
     const tq = useTimes(ano || '2026', divisao)
     const time: Time | undefined = useMemo(() => (tq.data ?? []).find((t) => createSlug(t.nome ?? '') .toLowerCase() === timeSlug.toLowerCase()), [tq.data, timeSlug])
     const jog = useMemo(() => ((time?.jogadores ?? []) as unknown as Jogador[]).find((j) => createSlug(j.nome).toLowerCase() === jogadorSlug.toLowerCase()), [time, jogadorSlug])
     const nome = jog?.nome ?? ''
-    const box = useBox(ano, divisao, 'inteira')
     const logs = useQuery<Logs>({
         queryKey: ['box-jogador', ano, divisao, nome, time?.nome],
         queryFn: async () => (await api.get(`/box/${ano}/jogador`, { params: { divisao, nome, time: time?.nome, numero: jog?.numero ?? '' } })).data,
@@ -47,7 +45,7 @@ export function PaginaJogador({ timeSlug, jogadorSlug }: { timeSlug: string; jog
         }).filter((s) => s[1].length)
     }, [box.data, nome, time])
 
-    if (historico) return <div style={{ maxWidth: 760, margin: '0 auto', padding: '60px 12px', textAlign: 'center', color: '#6b7280' }}>As estatísticas de jogadores existem apenas a partir de 2025.<br /><Link href="/ranking" className="font-bold text-black underline">Voltar ao ranking</Link></div>
+    if (!ano) return <div style={{ maxWidth: 760, margin: '0 auto', padding: '60px 12px', textAlign: 'center', color: '#6b7280' }}>As estatísticas de jogadores existem apenas a partir de 2024.<br /><Link href="/ranking" className="font-bold text-black underline">Voltar ao ranking</Link></div>
     if (tq.isLoading || box.isLoading) return <div className="pt-10 text-center"><Loading /></div>
     if (!time || !jog) return <div style={{ maxWidth: 760, margin: '0 auto', padding: '60px 12px', textAlign: 'center', color: '#6b7280' }}>Jogador não encontrado.<br /><Link href="/ranking" className="font-bold text-black underline">Voltar ao ranking</Link></div>
 
@@ -82,7 +80,7 @@ export function PaginaJogador({ timeSlug, jogadorSlug }: { timeSlug: string; jog
                     {lg && <img alt="" src={lg} className="max-sm:!w-[72px] max-sm:!h-[72px]" style={{ width: 100, height: 100, objectFit: 'contain', marginTop: -6 }} />}
                 </div>
                 <div className="max-sm:!right-[-24px] max-sm:!top-[96px]" style={{ position: 'absolute', right: 68, top: 66, filter: 'drop-shadow(0 8px 10px rgba(0,0,0,.3))' }}>
-                    <Camisa className="max-sm:!h-[170px]" style={{ height: 240, width: 'auto', display: 'block' }} />
+                    <Camisa className="max-sm:!h-[170px]" style={{ height: 240, width: "auto", display: "block" }} time={time.nome} arquivo={jog.camisa} ano={ano} />
                 </div>
             </div>
 

@@ -11,14 +11,13 @@ import { capaceteTime, logoTime } from '@/lib/jogosTemporada'
 import { Loading } from '@/components/ui/Loading'
 import { Camisa } from '@/components/r27/time/ListaJogadores'
 import type { Time } from '@/types'
-import { BLOCOS, CATS, Cat, LinhaRk, NOTA, catDoSlug, listaRanking, useBox, useModoRanking } from './dados'
+import { BLOCOS, CATS, Cat, LinhaRk, NOTA, catDoSlug, listaRanking, useBoxLiga, useFonteDados, useModoRanking } from './dados'
 
 function useBaseRanking() {
-    const { historico, temporada, divisao } = useLigaAtiva()
     const { modo } = useModoRanking()
-    const ativo = !historico && (temporada === '2025' || temporada === '2026')
-    const box = useBox(ativo ? temporada : '', divisao, temporada === '2025' ? 'inteira' : modo)
-    const tq = useTimes(temporada, divisao)
+    const box = useBoxLiga(modo)
+    const ativo = !!box.ano, temporada = box.ano
+    const tq = useTimes(box.ano || '2026', box.div)
     const times = useMemo(() => Object.fromEntries((tq.data ?? []).map((t) => [t.nome, t])) as Record<string, Time>, [tq.data])
     return { ativo, temporada, box, times, carregando: box.isLoading || tq.isLoading }
 }
@@ -37,9 +36,9 @@ const NomeTimeHero = ({ nome }: { nome: string }) => {
 }
 
 export function SeletorTemporada() {
-    const { temporada } = useLigaAtiva()
+    const { ano } = useFonteDados()
     const { modo, setModo } = useModoRanking()
-    if (temporada === '2025') return null
+    if (ano !== '2026') return null
     return (
         <div style={{ display: 'flex', gap: 26, alignItems: 'center', justifyContent: 'center', margin: '0 0 32px', flexWrap: 'wrap', rowGap: 10 }}>
             {([['regular', 'Temporada Regular'], ['inteira', 'Temporada Inteira']] as const).map(([v, tx]) => (
@@ -53,7 +52,11 @@ export function SeletorTemporada() {
     )
 }
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const camisaDe = (t: Time | undefined, nome: string) => ((t?.jogadores ?? []) as any[]).find((j) => j.nome === nome)?.camisa as string | undefined
+
 function HeroJogador({ x, t, href, grande }: { x: LinhaRk; t?: Time; href: string; grande?: boolean }) {
+    const { ano } = useFonteDados()
     const p = x.nome.split(' '), first = p.length > 1 ? p[0] : '', last = p.length > 1 ? p.slice(1).join(' ') : x.nome
     return (
         <li className="flex items-center justify-between p-2 px-4 rounded-md shadow-lg text-white" style={{ backgroundColor: t?.cor || '#222', justifyContent: grande ? 'space-around' : undefined }}>
@@ -67,7 +70,7 @@ function HeroJogador({ x, t, href, grande }: { x: LinhaRk; t?: Time; href: strin
                 <span className="font-extrabold italic text-[40px] max-sm:text-[32px]">{x.valor}</span>
             </div>
             <div className="w-[200px] h-[200px] flex items-center justify-center shrink-0 max-sm:w-[120px] max-sm:h-[150px]">
-                <div style={{ filter: 'drop-shadow(0 6px 8px rgba(0,0,0,.35))' }}><Camisa className="h-[190px] object-contain max-sm:h-[130px]" /></div>
+                <div style={{ filter: 'drop-shadow(0 6px 8px rgba(0,0,0,.35))' }}><Camisa className="h-[190px] object-contain max-sm:h-[130px]" time={x.time} arquivo={camisaDe(t, x.nome)} ano={ano} /></div>
             </div>
         </li>
     )
@@ -111,7 +114,7 @@ function Linha({ pos, t, nome, sub, valor, href, larga }: { pos: number; t?: Tim
 }
 
 const Indisponivel = () => (
-    <div className="px-3 pt-6 pb-20"><div className="rounded-lg border border-gray-300 bg-white px-4 py-12 text-center text-gray-500 text-sm">Os rankings de jogadores e times estão disponíveis a partir de 2025</div></div>
+    <div className="px-3 pt-6 pb-20"><div className="rounded-lg border border-gray-300 bg-white px-4 py-12 text-center text-gray-500 text-sm">Os rankings de jogadores e times estão disponíveis a partir de 2024</div></div>
 )
 
 export function RankingHome({ times: deTimes }: { times: boolean }) {

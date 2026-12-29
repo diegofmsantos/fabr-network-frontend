@@ -4,7 +4,10 @@
  */
 import { useQuery } from '@tanstack/react-query'
 import { create } from 'zustand'
+import { useMemo } from 'react'
 import { api } from '@/libs/axios'
+import { useLigaAtiva } from '@/hooks/useLigaAtiva'
+import { useEdicaoHistorica } from '@/utils/historico'
 
 export type Soma = { nome: string; time: string; s: Record<string, number>; l: Record<string, number> }
 export type DadosBox = { fonte: 'box' | 'jogadores'; jogos: number; jogadores: Soma[]; times: Soma[] }
@@ -21,7 +24,7 @@ export function useBox(temporada: string, divisao: string, modo: 'regular' | 'in
     return useQuery<DadosBox>({
         queryKey: ['box', temporada, divisao, modo],
         queryFn: async () => (await api.get(`/box/${temporada}`, { params: { divisao, ...(modo === 'regular' ? { fase: 'regular' } : {}) } })).data,
-        enabled: temporada === '2025' || temporada === '2026',
+        enabled: ['2024', '2025', '2026'].includes(temporada),
         staleTime: 1000 * 60 * 2,
     })
 }
@@ -102,3 +105,26 @@ export function listaRanking(dados: DadosBox | undefined, slug: string, jogadore
 }
 
 export const catDoSlug = (slug: string): Cat | null => CATS.find((c) => BLOCOS[c].some((b) => b[1] === slug)) ?? null
+
+/**
+ * De onde vêm os dados de jogadores da liga ativa:
+ * 2025/2026 do banco; no histórico, só 2024 (planilha consolidada, divisão D1), filtrado pelos times da edição.
+ */
+export function useFonteDados() {
+    const { historico, temporada, divisao } = useLigaAtiva()
+    const ano = historico ? (historico.ano === '2024' ? '2024' : '') : (temporada === '2025' || temporada === '2026' ? temporada : '')
+    const div = historico ? 'D1' : divisao
+    const ed = useEdicaoHistorica(historico && ano ? historico.ano : null, historico?.slug)
+    const nomes = useMemo(() => (historico && ed.data ? new Set(Object.keys(ed.data.times)) : null), [historico, ed.data])
+    return { ano, div, nomes, carregando: !!historico && !!ano && ed.isLoading }
+}
+
+/** Box da liga ativa, já filtrado pelos times da edição histórica. */
+export function useBoxLiga(modo: 'regular' | 'inteira') {
+    const f = useFonteDados()
+    const q = useBox(f.ano, f.div, f.ano === '2026' ? modo : 'inteira')
+    const data = useMemo(() => (q.data && f.nomes
+        ? { ...q.data, jogadores: q.data.jogadores.filter((x) => f.nomes!.has(x.time)), times: q.data.times.filter((x) => f.nomes!.has(x.nome)) }
+        : q.data), [q.data, f.nomes])
+    return { ...f, data, isLoading: q.isLoading || f.carregando }
+}
