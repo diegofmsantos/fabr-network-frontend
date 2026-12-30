@@ -29,7 +29,7 @@ function Busca({ rotulo, itens, sel, onPick }: { rotulo: string; itens: ItemBusc
     const inp = useRef<HTMLInputElement>(null)
     useEffect(() => { if (!aberto) setTxt(cur?.t ?? '') }, [cur, aberto])
     const q = norm(txt.trim() === (cur?.t ?? '') ? '' : txt)
-    const r = itens.filter((i) => !q || norm(i.t + ' ' + (i.s || '')).includes(q)).slice(0, 14)
+    const r = itens.filter((i) => !q || norm(i.t + ' ' + (i.s || '')).includes(q))
     return (
         <div style={{ position: 'relative', flex: 1, minWidth: 0 }}>
             <label className="max-sm:!text-[12px]" style={{ display: 'block', fontSize: 13, fontWeight: 700, marginBottom: 5 }}>{rotulo}</label>
