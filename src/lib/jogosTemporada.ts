@@ -5,6 +5,7 @@
  */
 import { useQuery } from '@tanstack/react-query'
 import { api } from '@/libs/axios'
+import { urlTabelaHistorica, type EdicaoHistoricaDados } from '@/utils/historico'
 
 export interface TimeJogo {
     id: number
@@ -36,6 +37,7 @@ export interface JogoTemporada {
     temporada: string
     divisao: string
     observacoes: string | null
+    link?: string       // edições históricas: leva à tabela da etapa (não há página do jogo)
 }
 
 const NOME_CONF: Record<string, string> = {
@@ -109,6 +111,31 @@ export function montarJogos(lista: any[], temporada: string, divisao: string): J
         if (j.fase === 'Temporada Regular') { j.rod = 'Semana ' + (sem.indexOf(sabado(j.data)) + 1); j.faseCurta = j.rod }
     })
     return out.sort((a, b) => a.data.getTime() - b.data.getTime() || a.hora.localeCompare(b.hora))
+}
+
+/** Jogos de uma edição histórica (2009–2024) no formato da agenda */
+export function jogosDaEdicao(ed: EdicaoHistoricaDados): JogoTemporada[] {
+    // grupo/conferência de cada time (para o rótulo dos jogos da temporada regular)
+    const grupo: Record<string, string> = {}
+    ed.classificacao.forEach((g) => g.times.forEach((t) => { grupo[t.nome] = g.conferencia || g.grupo || '' }))
+    const tm = (n: string): TimeJogo => { const t = ed.times[n]; return { id: 0, nome: n, sigla: t?.sigla ?? '', cor: t?.cor ?? '', logo: logoTime(t?.logo) } }
+    let id = 0
+    const out: JogoTemporada[] = ed.etapas.flatMap((e) => e.jogos.filter((j) => j.data).map((j) => {
+        const [y, m, d] = j.data.split('-').map(Number)
+        const regular = e.slug === 'temporada-regular'
+        const g = regular && grupo[j.casa] && grupo[j.casa] === grupo[j.visitante] ? grupo[j.casa] : ''
+        return {
+            id: -(++id), data: new Date(y, m - 1, d), iso: j.data, hora: '',
+            casa: tm(j.casa), visitante: tm(j.visitante), placarCasa: j.placarCasa, placarVisitante: j.placarVisitante,
+            finalizado: true, status: 'Finalizado', wo: !!j.wo, local: '',
+            faseBanco: e.nome, fase: regular ? 'Temporada Regular' : e.nome, faseCurta: e.nome, slugEtapa: e.slug,
+            conf: g ? (/^(confer|grupo|divis)/i.test(g) ? g : 'Conferência ' + g) : '', rod: '',
+            temporada: ed.ano, divisao: 'D1', observacoes: null, link: urlTabelaHistorica(ed.ano, ed.slug, e.slug),
+        }
+    }))
+    const sem = [...new Set(out.filter((j) => j.fase === 'Temporada Regular').map((j) => sabado(j.data)))].sort((a, b) => a - b)
+    out.forEach((j) => { if (j.fase === 'Temporada Regular') { j.rod = 'Semana ' + (sem.indexOf(sabado(j.data)) + 1); j.faseCurta = j.rod } })
+    return out.sort((a, b) => a.data.getTime() - b.data.getTime())
 }
 
 export function useJogosTemporada(temporada: string | null | undefined, divisao = 'D1') {

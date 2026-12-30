@@ -3,9 +3,9 @@
 /** Abas AGENDA e COMPACTOS da página do time (timeJogos do protótipo) */
 import Link from 'next/link'
 import { useLigaAtiva } from '@/hooks/useLigaAtiva'
-import { corConferencia } from '@/utils/historico'
+import { corConferencia, useEdicaoHistorica } from '@/utils/historico'
 import {
-    BTN_SAIBA, JogoTemporada, TimeJogo, semPlacar, urlJogo, useJogosTemporada, useVideosTemporada, idYoutube,
+    BTN_SAIBA, JogoTemporada, TimeJogo, jogosDaEdicao, semPlacar, urlJogo, useJogosTemporada, useVideosTemporada, idYoutube,
 } from '@/lib/jogosTemporada'
 import { Loading } from '@/components/ui/Loading'
 
@@ -15,11 +15,13 @@ const dd = (d: Date) => DM[d.getDay()] + ', ' + String(d.getDate()).padStart(2, 
 const Vazio = ({ m }: { m: string }) => <div className="mt-6 bg-white rounded-lg p-8 text-center text-gray-600 font-medium">{m}</div>
 
 function useJogosDoTime(nome: string, historico: boolean) {
-    const { temporada, divisao } = useLigaAtiva()
+    const { temporada, divisao, historico: h } = useLigaAtiva()
     const q = useJogosTemporada(historico ? null : temporada, divisao)
     const v = useVideosTemporada(historico ? null : temporada, divisao)
-    const todos = (q.data ?? []).filter((j) => j.casa?.nome === nome || j.visitante?.nome === nome)
-    return { todos, videos: v.data ?? {}, carregando: q.isLoading || v.isLoading }
+    const ed = useEdicaoHistorica(historico ? h?.ano : null, h?.slug)
+    const base = historico ? (ed.data ? jogosDaEdicao(ed.data) : []) : (q.data ?? [])
+    const todos = base.filter((j) => j.casa?.nome === nome || j.visitante?.nome === nome)
+    return { todos, videos: v.data ?? {}, carregando: historico ? ed.isLoading : q.isLoading || v.isLoading }
 }
 
 const Badge = ({ ok, wo }: { ok: boolean; wo: boolean }) => wo
@@ -52,7 +54,7 @@ export function CardAgenda({ j }: { j: JogoTemporada }) {
             <LinhaC t={j.visitante} pl={j.placarVisitante} vence={ok && b > a} />
             <div style={{ borderTop: '1px solid #f1f1f1', marginTop: 14, paddingTop: 14, textAlign: 'center', minHeight: 30 }}>
                 {ok
-                    ? (j.wo ? null : <Link className={BTN_SAIBA} href={urlJogo(j)}>Saiba como foi</Link>)
+                    ? (j.wo ? null : <Link className={BTN_SAIBA} href={j.link ?? urlJogo(j)}>Saiba como foi</Link>)
                     : <Link className={BTN_SAIBA} href={`/tabela/${j.divisao.toLowerCase()}/${j.temporada}/${j.slugEtapa}`}>Ver prévia</Link>}
             </div>
         </div>
@@ -61,7 +63,6 @@ export function CardAgenda({ j }: { j: JogoTemporada }) {
 
 export function AgendaTime({ nome, historico }: { nome: string; historico: boolean }) {
     const { todos, carregando } = useJogosDoTime(nome, historico)
-    if (historico) return <Vazio m="A agenda desta edição ainda não foi adicionada" />
     if (carregando) return <div className="mt-6 text-center"><Loading /></div>
     if (!todos.length) return <Vazio m="Nenhum jogo encontrado para este time na temporada" />
     return (

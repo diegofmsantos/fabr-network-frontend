@@ -4,8 +4,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useLigaAtiva } from '@/hooks/useLigaAtiva'
-import { corConferencia } from '@/utils/historico'
-import { BTN_SAIBA, JogoTemporada, TimeJogo, ddmm, faixaFimDeSemana, sabado, semPlacar, urlJogo, useJogosTemporada } from '@/lib/jogosTemporada'
+import { corConferencia, useEdicaoHistorica } from '@/utils/historico'
+import { BTN_SAIBA, JogoTemporada, jogosDaEdicao, TimeJogo, ddmm, faixaFimDeSemana, sabado, semPlacar, urlJogo, useJogosTemporada } from '@/lib/jogosTemporada'
 import { Loading } from '@/components/ui/Loading'
 
 const DIA3 = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb']
@@ -44,7 +44,7 @@ function Card({ j }: { j: JogoTemporada }) {
       <Linha t={j.visitante} pl={j.placarVisitante} vence={ok && b > a} />
       <div style={{ borderTop: '1px solid #f1f1f1', marginTop: 14, paddingTop: 14, textAlign: 'center', minHeight: 30 }}>
         {ok
-          ? <Link className={BTN_SAIBA} href={urlJogo(j)}>Saiba como foi</Link>
+          ? <Link className={BTN_SAIBA} href={j.link ?? urlJogo(j)}>Saiba como foi</Link>
           : <Link className={BTN_SAIBA} href={`/tabela/${j.divisao.toLowerCase()}/${j.temporada}/${j.slugEtapa}`}>Ver prévia</Link>}
       </div>
     </div>
@@ -53,7 +53,10 @@ function Card({ j }: { j: JogoTemporada }) {
 
 export function Agenda() {
   const { historico, temporada, divisao } = useLigaAtiva()
-  const { data: todos, isLoading } = useJogosTemporada(historico ? null : temporada, divisao)
+  const q = useJogosTemporada(historico ? null : temporada, divisao)
+  const ed = useEdicaoHistorica(historico?.ano, historico?.slug)
+  const todos = useMemo(() => (historico ? (ed.data ? jogosDaEdicao(ed.data) : undefined) : q.data), [historico, ed.data, q.data])
+  const isLoading = historico ? ed.isLoading : q.isLoading
   const [sel, setSel] = useState<number | null>(null)
   const [calAberto, setCalAberto] = useState(false)
   const calRef = useRef<HTMLDivElement>(null)
@@ -81,7 +84,6 @@ export function Agenda() {
     return () => document.removeEventListener('click', fecha)
   }, [calAberto])
 
-  if (historico) return <div className="px-6 py-16 text-center text-gray-600 font-medium">A agenda desta edição ainda não foi adicionada</div>
   if (isLoading) return <div className="pt-10 text-center"><Loading /></div>
   if (!P) return <div className="px-6 py-16 text-center text-gray-600 font-medium">Nenhum jogo encontrado.</div>
 
